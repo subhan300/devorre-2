@@ -3,7 +3,7 @@ export const brandInfo = {
   logo:"",
 };
 
-export const navLinks = ["services", "features", "portfolio", "testimonials"];
+export const navLinks = ["services", "marketing", "features", "portfolio", "testimonials"];
 
 export const ctaButtons = {
   contact: {

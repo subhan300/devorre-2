@@ -7,9 +7,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Devvore - Web Services & SaaS Solutions",
-  description: "Professional website development, SaaS products, and digital services for businesses of all sizes.",
-  generator: "v0.dev",
+  title: "Devvore — Websites, AI Booking & Marketing for Niagara Local Businesses",
+  description: "Devvore builds websites, AI booking assistants and Facebook/Instagram marketing for Niagara-area local businesses. More calls, more bookings, less missed work.",
   icons: {
     icon: "/fav2.svg", // Path to favicon in the public folder
   },

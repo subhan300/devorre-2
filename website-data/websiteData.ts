@@ -1,39 +1,33 @@
-// heroData.ts
-
 export const heroData = {
   headerBadge: {
-    text: "Trusted by 500+ businesses worldwide"
+    text: "Niagara local businesses"
   },
   titleLines: [
-    "Engineering Dynamic Websites Lead the",
-    "Digital Frontier With",
-    "Devvore Innovation"
+    "More calls. More bookings.",
+    "Websites & AI booking for",
+    "Niagara local businesses"
   ],
   subtitle: {
-    full: "Custom websites, powerful SaaS solutions, and digital services",
-    mobile: "Custom websites & SaaS solutions"
+    full: "Websites, AI booking assistants and marketing that bring you customers",
+    mobile: "Websites, AI booking & marketing"
   },
   buttons: [
     {
-      label: "Start Your Project",
+      label: "Book a Free Call",
       icon: "arrow-right",
       variant: "primary",
       link:"https://calendly.com/subhan-akram2400/30min"
     },
     {
-      label: "View Our Work",
+      label: "See Our Marketing",
       icon: "arrow-long",
       variant: "outline",
-      link:"#portfolio"
+      link:"#marketing"
     }
   ],
   stats: [
-    { number: "32+", label: "Projects Delivered", color: "purple" },
-    { number: "99%", label: "Client Satisfaction", color: "pink" },
-    { number: "24/7", label: "Support", color: "violet" }
+    { number: "30+", label: "Apps & sites shipped", color: "purple" },
+    { number: "Niagara", label: "Service area", color: "pink" },
+    { number: "24/7", label: "AI booking assistant", color: "violet" }
   ]
 }
-
-
-
-

@@ -1,8 +1,8 @@
 export const ctaData = {
   id: "contact",
-  title: "Ready to Transform Your Digital Presence?",
-  description: "Let's discuss how we can help your business succeed online.",
+  title: "Ready for more calls and bookings?",
+  description: "Book a free call, or DM \"START\" on Facebook or Instagram and tell us what kind of business you run.",
   placeholder: "Your email",
-  buttonText: "Get Started",
-  note: "We'll get back to you within 24 hours.",
+  buttonText: "Book a Free Call",
+  note: "No prices quoted online — we first understand your business, then recommend the right plan.",
 }

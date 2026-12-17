@@ -1,33 +1,26 @@
-// src/data/footerData.ts
-
-import { Twitter, Linkedin, Github } from "lucide-react"
+import { Facebook, Instagram } from "lucide-react"
 
 export const brand = {
   name: "Devvore",
-  tagline: "Crafted with passion.",
+  tagline: "Websites, AI booking & marketing for Niagara local businesses.",
 }
 
 export const footerLinks = [
-  { label: "About", href: "#about" },
-  { label: "Terms", href: "#terms" },
-  { label: "Privacy", href: "#privacy" },
+  { label: "Services", href: "#services" },
+  { label: "Marketing", href: "#marketing" },
+  { label: "Work", href: "#portfolio" },
   { label: "Contact", href: "#contact" },
 ]
 
 export const socialLinks = [
   {
-    label: "Twitter",
-    href: "https://twitter.com",
-    icon: Twitter,
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61596595530533",
+    icon: Facebook,
   },
   {
-    label: "LinkedIn",
-    href: "https://linkedin.com",
-    icon: Linkedin,
+    label: "Instagram",
+    href: "https://www.instagram.com/devoremarketingclub/",
+    icon: Instagram,
   },
-  // {
-  //   label: "GitHub",
-  //   href: "https://github.com",
-  //   icon: Github,
-  // },
 ]
