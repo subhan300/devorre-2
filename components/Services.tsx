@@ -6,8 +6,9 @@ import useIntersectionObserver from "@/hooks/useIntersectionObserver"
 import PageHeaderTitle from "./PageHeaderTtitle"
 import { servicesData } from "@/website-data/serviceData"
 import Link from "next/link"
+import type { SiteContent } from "@/lib/sanity"
 
-const Services = () => {
+const Services = ({ content }: { content?: SiteContent | null }) => {
   const [servicesRef, servicesInView] = useIntersectionObserver()
 
   return (
@@ -21,8 +22,8 @@ const Services = () => {
           <div className="space-y-[42px]">
             <PageHeaderTitle
               badge={servicesData.header.badge}
-              title={servicesData.header.title}
-              description={servicesData.header.description}
+              title={content?.servicesTitle || servicesData.header.title}
+              description={content?.servicesDescription || servicesData.header.description}
             />
           </div>
         </div>

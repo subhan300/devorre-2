@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import '../app/styles/heroStyles.css';
 import { heroData } from '@/website-data/websiteData';
 import Link from 'next/link';
+import type { SiteContent } from '@/lib/sanity';
 import { isExternal } from 'util/types';
 
 // Background component
@@ -16,9 +17,14 @@ const HeroBackground = () => (
 );
 
 // Hero title
-const HeroTitle = () => (
+const HeroTitle = ({ content }: { content?: SiteContent | null }) => {
+  // Sanity heroTitle: one line per line break. Empty = built-in title.
+  const lines = content?.heroTitle
+    ? content.heroTitle.split("\n").filter(Boolean)
+    : heroData.titleLines;
+  return (
   <h1 className="text-[28px] [&>span]:leading-[42px] md:[&>span]:leading-[52px] lg:[&>span]:leading-[82px] md:text-4xl lg:text-5xl xl:text-[54px] font-medium tracking-tight">
-    {heroData.titleLines.map((line, i) => (
+    {lines.map((line, i) => (
       <span
         key={i}
         className={`block ${
@@ -39,16 +45,17 @@ const HeroTitle = () => (
       </span>
     ))}
   </h1>
-);
+  );
+};
 
 // Subtitle
-const HeroSubtitle = () => (
+const HeroSubtitle = ({ content }: { content?: SiteContent | null }) => (
   <p
     style={{ animationDelay: '600ms' }}
     className="line-1 hidden sm:block text-base md:text-[18px] text-gray-300 overflow-hidden whitespace-nowrap border-r-2 border-purple-500 animate-typewriter"
   >
-    <span className="hidden sm:inline">{heroData.subtitle.full}</span>
-    <span className="sm:hidden">{heroData.subtitle.mobile}</span>
+    <span className="hidden sm:inline">{content?.heroSubtitle || heroData.subtitle.full}</span>
+    <span className="sm:hidden">{content?.heroSubtitle || heroData.subtitle.mobile}</span>
   </p>
 );
 
@@ -124,14 +131,14 @@ const HeroStats = () => (
 );
 
 // Hero Section
-const HeroSection = () => (
+const HeroSection = ({ content }: { content?: SiteContent | null }) => (
   <section className="relative w-full py-16 md:py-24 lg:py-30 xl:py-32 bg-black text-white overflow-hidden">
     <HeroBackground />
     <div className="container mx-auto px-4 md:px-6 z-10">
       <div className="flex flex-col items-center justify-center text-center">
         <div className="mt-[80px] space-y-[22px]">
-          <HeroTitle />
-          <HeroSubtitle />
+          <HeroTitle content={content} />
+          <HeroSubtitle content={content} />
         </div>
         <div className="mt-[32px]">
           <HeroButtons />

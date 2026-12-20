@@ -6,7 +6,7 @@ export default {
   title: "Site Content (editable text)",
   type: "document",
   fields: [
-    { name: "heroTitle", title: "Hero title", type: "string" },
+    { name: "heroTitle", title: "Hero title (one line per line break)", type: "text", rows: 2 },
     { name: "heroSubtitle", title: "Hero subtitle", type: "text", rows: 2 },
     { name: "servicesTitle", title: "Services heading", type: "string" },
     {

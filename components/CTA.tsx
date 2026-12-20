@@ -1,8 +1,9 @@
 import { Button } from "@/components/ui/button"
 import { Typography } from "./ui/Typography"
 import { ctaData } from "@/website-data/ctaData"
+import type { SiteContent } from "@/lib/sanity"
 
-const CTA = () => {
+const CTA = ({ content }: { content?: SiteContent | null }) => {
   return (
     <section
       id={ctaData.id}
@@ -11,10 +12,10 @@ const CTA = () => {
       <div className="container mx-auto max-w-[700px] text-center space-y-8">
         <div>
           <Typography variant="h1" className="animate-fade-up text-center">
-            {ctaData.title}
+            {content?.ctaTitle || ctaData.title}
           </Typography>
           <p className="text-white/80 text-base md:text-lg font-light animate-fade-up">
-            {ctaData.description}
+            {content?.ctaDescription || ctaData.description}
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">

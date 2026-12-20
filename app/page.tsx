@@ -8,20 +8,24 @@ import Pricing from "@/components/Pricing"
 import Testimonials from "@/components/Testimonials"
 import CTA from "@/components/CTA"
 import Footer from "@/components/Footer"
+import { getSanitySiteContent } from "@/lib/sanity"
 
-export default function Home() {
+export default async function Home() {
+  // Editable text from Sanity (Site Content document). Null until Sanity
+  // is set up, in which case every section uses its built-in text.
+  const content = await getSanitySiteContent()
   return (
     <div className="flex flex-col min-h-screen max-w-[1700px] mx-auto">
       <Header />
       <main className="flex-1">
-        <Hero />
-        <Services />
+        <Hero content={content} />
+        <Services content={content} />
         <Marketing />
         <Features />
         <Portfolio />
         {/* <Pricing /> */}
         <Testimonials />
-        <CTA />
+        <CTA content={content} />
       </main>
       <Footer />
     </div>
