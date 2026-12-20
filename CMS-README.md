@@ -45,3 +45,15 @@ ever see published content. Preview needs two Vercel env vars on devorre-2:
 `SANITY_PREVIEW_SECRET` (random string) and `SANITY_API_READ_TOKEN`
 (sanity.io/manage → project → API → Tokens → Add API token, name
 `preview-read`, permissions **Viewer**). `/api/draft/disable` exits preview.
+
+## Blog (daily posts)
+
+- Live at **https://devvore.com/blog** (Blog link in the top menu).
+- Add a post: Studio → **Blog Post → Create** → title, click **Generate**
+  for slug, excerpt, cover image, body, category/tags → **Publish**.
+  Live on /blog within about a minute; preview first in the Presentation tab.
+- 3 starter posts are built into the site and show until Sanity posts with
+  the same slug replace them. To copy them into Studio for editing:
+  `SANITY_WRITE_TOKEN=<editor token> node scripts/seed-blog.mjs`, then
+  delete the token.
+- Sitemap: https://devvore.com/sitemap.xml (includes blog posts).

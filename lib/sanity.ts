@@ -157,3 +157,66 @@ export async function getSanitySiteContent(): Promise<SiteContent | null> {
   }`
   return sanityQuery<SiteContent>(query)
 }
+
+// --- Blog -----------------------------------------------------------------
+// Posts come from Sanity "Blog Post" documents, merged over the starter
+// posts in website-data/blogData.ts (Sanity wins on the same slug), so /blog
+// is never empty and daily Studio posts appear within about a minute.
+
+export type PortableTextBlock = {
+  _type: string
+  style?: string
+  listItem?: string
+  level?: number
+  children?: { _type: string; text?: string; marks?: string[] }[]
+  markDefs?: { _key: string; _type: string; href?: string }[]
+  asset?: { url?: string }
+  url?: string
+}
+
+export type BlogPost = {
+  title: string
+  slug: string
+  excerpt?: string
+  coverImageUrl?: string
+  body?: PortableTextBlock[]
+  author?: string
+  publishedAt?: string
+  category?: string
+  tags?: string[]
+  seoTitle?: string
+  seoDescription?: string
+}
+
+const blogFields = `
+  title,
+  "slug": slug.current,
+  excerpt,
+  "coverImageUrl": coverImage.asset->url,
+  body[]{..., "url": asset->url},
+  author, publishedAt, category, tags, seoTitle, seoDescription
+`
+
+export async function getSanityBlogPosts(): Promise<BlogPost[] | null> {
+  const query = `*[_type == "blogPost" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) { ${blogFields} }`
+  const posts = await sanityQuery<BlogPost[]>(query)
+  if (!posts) return null
+  const valid = posts.filter((p) => p && p.title && p.slug)
+  return valid.length ? valid : null
+}
+
+export async function getAllBlogPosts(): Promise<BlogPost[]> {
+  const { starterBlogPosts } = await import("@/website-data/blogData")
+  const sanityPosts = await getSanityBlogPosts()
+  const bySlug = new Map<string, BlogPost>()
+  for (const post of starterBlogPosts) bySlug.set(post.slug, post)
+  for (const post of sanityPosts ?? []) bySlug.set(post.slug, post)
+  return [...bySlug.values()].sort((a, b) =>
+    (b.publishedAt || "").localeCompare(a.publishedAt || "")
+  )
+}
+
+export async function getBlogPost(slug: string): Promise<BlogPost | null> {
+  const posts = await getAllBlogPosts()
+  return posts.find((p) => p.slug === slug) ?? null
+}

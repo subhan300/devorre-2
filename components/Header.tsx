@@ -15,12 +15,23 @@ const Header = ({ content }: { content?: SiteContent | null }) => {
       label: section.charAt(0).toUpperCase() + section.slice(1),
       href: `#${section}`,
     }));
-  const navItems = nav.length
+  const baseNavItems = nav.length
     ? nav
     : navLinks.map((section) => ({
         label: section.charAt(0).toUpperCase() + section.slice(1),
         href: `#${section}`,
       }));
+  // Section links must work from /blog too, and Blog always appears in nav
+  // even though the seeded Sanity navLinks predate the blog.
+  const navItems = [
+    ...baseNavItems.map((item) => ({
+      ...item,
+      href: item.href?.startsWith("#") ? `/${item.href}` : item.href,
+    })),
+    ...(baseNavItems.some((item) => item.href === "/blog")
+      ? []
+      : [{ label: "Blog", href: "/blog" }]),
+  ];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
