@@ -68,6 +68,17 @@ export default {
       ],
     },
     {
+      name: "postStyle",
+      title: "Post style",
+      type: "string",
+      options: { list: [{title:"Daily tip (simple)",value:"tip"},{title:"Case-study style (Problem → What we did → Result → Lesson)",value:"caseStudy"}], layout: "radio" },
+      initialValue: "tip",
+    },
+    { name: "problem", title: "Case style — The problem", type: "text", rows: 4, hidden: ({document}: any) => document?.postStyle !== "caseStudy" },
+    { name: "whatWeDid", title: "Case style — What we did", type: "text", rows: 4, hidden: ({document}: any) => document?.postStyle !== "caseStudy" },
+    { name: "result", title: "Case style — The result (real only, no invented numbers)", type: "text", rows: 4, hidden: ({document}: any) => document?.postStyle !== "caseStudy" },
+    { name: "lesson", title: "Case style — The lesson for other businesses", type: "text", rows: 4, hidden: ({document}: any) => document?.postStyle !== "caseStudy" },
+    {
       name: "author",
       title: "Author",
       type: "string",

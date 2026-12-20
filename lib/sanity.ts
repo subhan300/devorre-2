@@ -185,6 +185,11 @@ export type BlogPost = {
   tags?: string[]
   seoTitle?: string
   seoDescription?: string
+  postStyle?: string
+  problem?: string
+  whatWeDid?: string
+  result?: string
+  lesson?: string
 }
 
 const blogFields = `
@@ -193,7 +198,7 @@ const blogFields = `
   excerpt,
   "coverImageUrl": coverImage.asset->url,
   body[]{..., "url": asset->url},
-  author, publishedAt, category, tags, seoTitle, seoDescription
+  author, publishedAt, category, tags, seoTitle, seoDescription, postStyle, problem, whatWeDid, result, lesson
 `
 
 export async function getSanityBlogPosts(): Promise<BlogPost[] | null> {
@@ -218,4 +223,46 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
   const posts = await getAllBlogPosts()
   return posts.find((p) => p.slug === slug) ?? null
+}
+
+
+// --- Case studies (/work) -------------------------------------------------
+// Denovers-style structure in Devvore plain words. Sanity "Case Study"
+// documents merge over honest starters in website-data/caseStudyData.ts.
+export type CaseStudy = {
+  _id?: string; _type?: string
+  title: string; slug: string
+  clientName?: string; businessType?: string; industry?: string
+  location?: string; year?: string; excerpt?: string
+  coverImageUrl?: string; services?: string[]
+  problem?: string
+  chapters?: { heading?: string; body?: string; imageUrl?: string; videoUrl?: string }[]
+  isExample?: boolean
+  outcome?: string
+  outcomeTiles?: { value?: string; label?: string }[]
+  testimonialQuote?: string; testimonialAuthor?: string
+  liveUrl?: string; publishedAt?: string
+  seoTitle?: string; seoDescription?: string
+}
+const caseFields = `
+  _id, _type, title, "slug": slug.current, clientName, businessType,
+  industry, location, year, excerpt,
+  "coverImageUrl": coalesce(coverImage.asset->url, coverImageUrl),
+  services, problem, chapters[]{heading, body, "imageUrl": coalesce(image.asset->url, imageUrl), videoUrl}, outcome, outcomeTiles, isExample,
+  testimonialQuote, testimonialAuthor, liveUrl, publishedAt,
+  seoTitle, seoDescription
+`
+export async function getAllCaseStudies(): Promise<CaseStudy[]> {
+  const { starterCaseStudies } = await import("@/website-data/caseStudyData")
+  const sanityCases = await sanityQuery<CaseStudy[]>(
+    `*[_type == "caseStudy" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) { ${caseFields} }`
+  )
+  const bySlug = new Map<string, CaseStudy>()
+  for (const c of starterCaseStudies) bySlug.set(c.slug, c)
+  for (const c of sanityCases ?? []) if (c?.title && c?.slug) bySlug.set(c.slug, c)
+  return [...bySlug.values()].sort((a,b)=>(b.publishedAt||"").localeCompare(a.publishedAt||""))
+}
+export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
+  const cases = await getAllCaseStudies()
+  return cases.find((c) => c.slug === slug) ?? null
 }

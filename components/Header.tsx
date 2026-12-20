@@ -28,6 +28,9 @@ const Header = ({ content }: { content?: SiteContent | null }) => {
       ...item,
       href: item.href?.startsWith("#") ? `/${item.href}` : item.href,
     })),
+    ...(baseNavItems.some((item) => item.href === "/work")
+      ? []
+      : [{ label: "Work", href: "/work" }]),
     ...(baseNavItems.some((item) => item.href === "/blog")
       ? []
       : [{ label: "Blog", href: "/blog" }]),

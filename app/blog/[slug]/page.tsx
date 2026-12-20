@@ -87,6 +87,17 @@ export default async function BlogPostPage({
               className="mt-8 w-full rounded-2xl object-cover"
             />
           ) : null}
+          {post.postStyle === "caseStudy" && (post.problem || post.whatWeDid || post.result || post.lesson) ? (
+            <div className="mt-8 space-y-10">
+              {([["01","The problem",post.problem],["02","What we did",post.whatWeDid],["03","The result",post.result],["04","The lesson",post.lesson]] as const).map(([num,title,body]) => body ? (
+                <section key={num}>
+                  <p className="text-sm font-bold tracking-widest text-purple-600">{num}</p>
+                  <h2 className="mt-1 text-3xl font-bold text-gray-900">{title}</h2>
+                  <p className="mt-3 whitespace-pre-line text-lg leading-relaxed text-gray-700">{body}</p>
+                </section>
+              ) : null)}
+            </div>
+          ) : null}
           <div className="mt-8 text-lg">
             <PortableText blocks={post.body} />
           </div>
