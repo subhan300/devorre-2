@@ -1,6 +1,13 @@
 // Sanity CMS integration (no extra packages needed — uses Sanity's HTTP API).
 // Every section reads Sanity first and falls back to the built-in content in
 // website-data/ when Sanity is empty or unreachable, so the site never breaks.
+//
+// Preview: when Next.js draft mode is on (enabled via /api/draft, used by the
+// Studio Presentation tool) and SANITY_API_READ_TOKEN is set, queries fetch
+// draft content (perspective=drafts, no cache) so unpublished edits are
+// visible in preview only. Normal visitors always get published content.
+
+import { draftMode } from "next/headers"
 
 export const sanityProjectId =
   process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "e2xw6p0f"
@@ -21,7 +28,25 @@ export type MarketingPost = {
 async function sanityQuery<T>(query: string): Promise<T | null> {
   if (!isSanityConfigured) return null
   try {
-    const url = `https://${sanityProjectId}.api.sanity.io/v2024-01-01/data/query/${sanityDataset}?query=${encodeURIComponent(query)}`
+    let isDraft = false
+    try {
+      isDraft = (await draftMode()).isEnabled
+    } catch {
+      isDraft = false
+    }
+    const readToken = process.env.SANITY_API_READ_TOKEN
+    const base = `https://${sanityProjectId}.api.sanity.io/v2024-01-01/data/query/${sanityDataset}`
+    if (isDraft && readToken) {
+      const url = `${base}?perspective=drafts&query=${encodeURIComponent(query)}`
+      const res = await fetch(url, {
+        headers: { Authorization: `Bearer ${readToken}` },
+        cache: "no-store",
+      })
+      if (!res.ok) return null
+      const json = await res.json()
+      return (json.result ?? null) as T | null
+    }
+    const url = `${base}?query=${encodeURIComponent(query)}`
     const res = await fetch(url, { next: { revalidate: 60 } })
     if (!res.ok) return null
     const json = await res.json()

@@ -35,3 +35,13 @@ project in Studio (empty image = built-in image).
   `https://devvore.com` (allow credentials) for Studio login.
 - Vercel env (devorre-2): `NEXT_PUBLIC_SANITY_PROJECT_ID=e2xw6p0f`,
   `NEXT_PUBLIC_SANITY_DATASET=production`.
+
+## Preview before publishing
+
+Studio has a **Presentation** tab (top of devvore.com/studio): the website
+shows on the right while you edit on the left. Edit text/video, click the
+preview refresh icon, check how it looks, then **Publish** — visitors only
+ever see published content. Preview needs two Vercel env vars on devorre-2:
+`SANITY_PREVIEW_SECRET` (random string) and `SANITY_API_READ_TOKEN`
+(sanity.io/manage → project → API → Tokens → Add API token, name
+`preview-read`, permissions **Viewer**). `/api/draft/disable` exits preview.
