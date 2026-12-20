@@ -1,7 +1,12 @@
 import { marketingData } from "@/website-data/marketingData"
+import { getSanityMarketingPosts } from "@/lib/sanity"
 import PageHeaderTitle from "./PageHeaderTtitle"
 
-const Marketing = () => {
+const Marketing = async () => {
+  // If Sanity is set up and has marketing items, use those.
+  // Otherwise fall back to the built-in posts in website-data/marketingData.ts.
+  const sanityPosts = await getSanityMarketingPosts()
+  const posts = sanityPosts ?? marketingData.posts
   return (
     <section id="marketing" className="w-full py-12 md:py-24 bg-slate-50">
       <div className="container px-4 md:px-6">
@@ -14,12 +19,12 @@ const Marketing = () => {
         </div>
 
         <div className="max-w-6xl mx-auto px-4 py-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 items-start">
-          {marketingData.posts.map((post, i) => (
+          {posts.map((post, i) => (
             <article
               key={i}
               className="rounded-2xl bg-white border border-slate-100 shadow-xl overflow-hidden flex flex-col"
             >
-              {post.type === "video" && "videoUrl" in post ? (
+              {post.type === "video" && "videoUrl" in post && post.videoUrl ? (
                 <video
                   className="w-full aspect-[9/16] max-h-[520px] object-cover bg-black"
                   src={post.videoUrl}

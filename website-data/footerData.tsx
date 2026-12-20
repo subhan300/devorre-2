@@ -20,7 +20,7 @@ export const socialLinks = [
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/devoremarketingclub/",
+    href: "https://www.instagram.com/devvoremarketingclub/",
     icon: Instagram,
   },
 ]

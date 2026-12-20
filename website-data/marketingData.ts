@@ -8,6 +8,17 @@ export const marketingData = {
   posts: [
     {
       type: "video",
+      title: "Nobody knows your business?",
+      description:
+        "A pharmacy story: great service, but nobody knew them. Facebook ads put them in front of local people — now people know them and trust them. DM \"START\" to do the same for your business.",
+      videoUrl:
+        "https://fpomg14qc0re1wtw.public.blob.vercel-storage.com/marketing/devvore-pharmacy.mp4",
+      posterUrl:
+        "https://fpomg14qc0re1wtw.public.blob.vercel-storage.com/marketing/devvore-pharmacy-poster.jpg",
+      date: "Dec 19, 2026",
+    },
+    {
+      type: "video",
       title: "Great service. No customers?",
       description:
         "We run Facebook & Instagram marketing for local businesses — more messages, more bookings, more customers.",
