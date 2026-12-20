@@ -1,6 +1,8 @@
 import type React from "react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { draftMode } from "next/headers";
+import { VisualEditing } from "next-sanity";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { getSanitySiteContent } from "@/lib/sanity";
@@ -28,11 +30,16 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // VisualEditing is the overlay that lets the Studio Presentation tool
+  // connect to this page (postMessage handshake + click-to-edit). Without
+  // it Presentation shows "Unable to connect". Only rendered in draft mode,
+  // so normal visitors never load it.
+  const { isEnabled: isDraftMode } = await draftMode();
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
@@ -44,6 +51,7 @@ export default function RootLayout({
         >
           {children}
         </ThemeProvider>
+        {isDraftMode && <VisualEditing />}
       </body>
     </html>
   );

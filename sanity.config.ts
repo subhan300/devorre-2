@@ -18,7 +18,8 @@ export default defineConfig({
     structureTool(),
     presentationTool({
       previewUrl: {
-        previewMode: { enable: "/api/draft" },
+        origin: "https://devvore.com",
+        previewMode: { enable: "/api/draft", disable: "/api/draft/disable" },
       },
     }),
   ],
