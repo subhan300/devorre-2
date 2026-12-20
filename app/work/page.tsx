@@ -18,9 +18,9 @@ export default async function WorkPage() {
       <Header content={content} />
       <main className="flex-1 pt-36 md:pt-44 pb-20">
         <div className="container mx-auto max-w-6xl px-4">
-          <p className="font-semibold uppercase tracking-wide text-purple-600">Case studies</p>
-          <h1 className="mt-2 text-4xl md:text-6xl font-bold tracking-tight text-gray-900">Our work, in plain words</h1>
-          <p className="mt-4 max-w-2xl text-lg text-gray-600">Every story below is real work: the problem, what we did, and the result we checked. No invented numbers, no fake clients.</p>
+          <p className="font-semibold uppercase tracking-wide text-purple-400">Case studies</p>
+          <h1 className="mt-2 text-4xl md:text-6xl font-bold tracking-tight text-white">Our work, in plain words</h1>
+          <p className="mt-4 max-w-2xl text-lg text-gray-300">Every story below is real work: the problem, what we did, and the result we checked. No invented numbers, no fake clients.</p>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             {cases.map((c) => (
               <article key={c.slug} className="flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-xl">

@@ -34,10 +34,10 @@ export default async function BlogPage() {
       <Header content={content} />
       <main className="flex-1 pt-36 md:pt-44 pb-20">
         <div className="container mx-auto max-w-6xl px-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900">
+          <h1 className="text-4xl md:text-5xl font-bold text-white">
             Blog
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-gray-600">
+          <p className="mt-4 max-w-2xl text-lg text-gray-300">
             Practical tips on getting more calls, messages and bookings for
             your Niagara local business.
           </p>

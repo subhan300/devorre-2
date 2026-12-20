@@ -26,9 +26,9 @@ function Chapter({ num, title, body }: { num: string; title: string; body?: stri
   if (!body) return null
   return (
     <section className="mt-12">
-      <p className="text-sm font-bold tracking-widest text-purple-600">{num}</p>
-      <h2 className="mt-1 text-3xl font-bold text-gray-900">{title}</h2>
-      <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-gray-700">{body}</p>
+      <p className="text-sm font-bold tracking-widest text-purple-400">{num}</p>
+      <h2 className="mt-1 text-3xl font-bold text-white">{title}</h2>
+      <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-gray-300">{body}</p>
     </section>
   )
 }
@@ -42,11 +42,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <Header content={content} />
       <main className="flex-1 pt-36 md:pt-44 pb-20">
         <article className="container mx-auto max-w-4xl px-4">
-          <Link href="/work" className="font-medium text-purple-600 hover:text-purple-800">← All case studies</Link>
-          <p className="mt-8 text-sm text-gray-500">{[c.industry, c.location, c.year].filter(Boolean).join(" · ")}</p>
-          <h1 data-sanity={sanityAttr(c._id, "caseStudy", "title")} className="mt-3 text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-gray-900">{c.title}</h1>
+          <Link href="/work" className="font-medium text-purple-400 hover:text-purple-300">← All case studies</Link>
+          <p className="mt-8 text-sm text-gray-400">{[c.industry, c.location, c.year].filter(Boolean).join(" · ")}</p>
+          <h1 data-sanity={sanityAttr(c._id, "caseStudy", "title")} className="mt-3 text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight text-white">{c.title}</h1>
           {c.isExample ? <p className="mt-5 inline-block rounded-full bg-purple-100 px-4 py-1 text-sm font-semibold text-purple-700">Example scenario — how we would do it</p> : null}
-          {c.clientName ? <p className="mt-4 text-lg font-medium text-purple-600">{c.clientName}{c.businessType ? ` — ${c.businessType}` : ""}</p> : null}
+          {c.clientName ? <p className="mt-4 text-lg font-medium text-purple-400">{c.clientName}{c.businessType ? ` — ${c.businessType}` : ""}</p> : null}
           {c.coverImageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={c.coverImageUrl} alt="" className="mt-10 aspect-[16/9] w-full rounded-3xl object-cover shadow-2xl" />
@@ -72,12 +72,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <Chapter num="01" title="The problem" body={c.problem} />
           {c.chapters?.length ? (
             <section className="mt-12">
-              <p className="text-sm font-bold tracking-widest text-purple-600">02</p>
-              <h2 className="mt-1 text-3xl font-bold text-gray-900">The story</h2>
+              <p className="text-sm font-bold tracking-widest text-purple-400">02</p>
+              <h2 className="mt-1 text-3xl font-bold text-white">The story</h2>
               {c.chapters.map((ch, i) => (
                 <div key={i} className="mt-14">
-                  {ch.heading ? <h3 className="text-2xl font-bold text-gray-900">{ch.heading}</h3> : null}
-                  {ch.body ? <p className="mt-3 whitespace-pre-line text-lg leading-relaxed text-gray-700">{ch.body}</p> : null}
+                  {ch.heading ? <h3 className="text-2xl font-bold text-white">{ch.heading}</h3> : null}
+                  {ch.body ? <p className="mt-3 whitespace-pre-line text-lg leading-relaxed text-gray-300">{ch.body}</p> : null}
                   {ch.imageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={ch.imageUrl} alt="" className="mt-6 aspect-[16/9] w-full rounded-3xl object-cover shadow-xl" />
@@ -96,7 +96,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               {c.testimonialAuthor ? <footer className="mt-3 font-medium text-gray-600">— {c.testimonialAuthor}</footer> : null}
             </blockquote>
           ) : null}
-          {c.liveUrl ? <p className="mt-10"><a href={c.liveUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-purple-600 hover:text-purple-800">See it live: {c.liveUrl} →</a></p> : null}
+          {c.liveUrl ? <p className="mt-10"><a href={c.liveUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-purple-400 hover:text-purple-300">See it live: {c.liveUrl} →</a></p> : null}
           <div className="mt-12 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 p-8 text-white">
             <h2 className="text-2xl font-bold">Want a story like this for your business?</h2>
             <p className="mt-2">DM &quot;START&quot; on Facebook or Instagram, or book a free call and tell us what kind of business you run.</p>

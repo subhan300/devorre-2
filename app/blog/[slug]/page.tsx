@@ -67,14 +67,14 @@ export default async function BlogPostPage({
         <article className="container mx-auto max-w-3xl px-4">
           <Link
             href="/blog"
-            className="font-medium text-purple-600 hover:text-purple-800"
+            className="font-medium text-purple-400 hover:text-purple-300"
           >
             ← All blog posts
           </Link>
-          <h1 data-sanity={sanityAttr(post._id,"blogPost","title")} className="mt-6 text-4xl md:text-5xl font-bold leading-tight text-gray-900">
+          <h1 data-sanity={sanityAttr(post._id,"blogPost","title")} className="mt-6 text-4xl md:text-5xl font-bold leading-tight text-white">
             {post.title}
           </h1>
-          <p className="mt-4 text-gray-500">
+          <p className="mt-4 text-gray-400">
             {formatDate(post.publishedAt)}
             {post.author ? ` · ${post.author}` : ""}
             {post.category ? ` · ${post.category}` : ""}
@@ -91,9 +91,9 @@ export default async function BlogPostPage({
             <div className="mt-8 space-y-10">
               {([["01","The problem",post.problem],["02","What we did",post.whatWeDid],["03","The result",post.result],["04","The lesson",post.lesson]] as const).map(([num,title,body]) => body ? (
                 <section key={num}>
-                  <p className="text-sm font-bold tracking-widest text-purple-600">{num}</p>
-                  <h2 className="mt-1 text-3xl font-bold text-gray-900">{title}</h2>
-                  <p className="mt-3 whitespace-pre-line text-lg leading-relaxed text-gray-700">{body}</p>
+                  <p className="text-sm font-bold tracking-widest text-purple-400">{num}</p>
+                  <h2 className="mt-1 text-3xl font-bold text-white">{title}</h2>
+                  <p className="mt-3 whitespace-pre-line text-lg leading-relaxed text-gray-300">{body}</p>
                 </section>
               ) : null)}
             </div>
@@ -102,7 +102,7 @@ export default async function BlogPostPage({
             <PortableText blocks={post.body} />
           </div>
           {post.tags?.length ? (
-            <p className="mt-10 text-sm text-gray-500">
+            <p className="mt-10 text-sm text-gray-400">
               Tags: {post.tags.join(", ")}
             </p>
           ) : null}
