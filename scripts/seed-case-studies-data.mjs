@@ -8,7 +8,7 @@ export const starterCaseStudies = [
     location: "Niagara, Ontario",
     year: "2026",
     isExample: true,
-    coverImageUrl: "/work/hair-salon-cover.webp",
+    coverImageUrl: "https://fpomg14qc0re1wtw.public.blob.vercel-storage.com/work/hair-salon-cover.webp",
     excerpt:
       "Example story: how we would connect an AI booking assistant, reminders and Facebook/Instagram marketing for a busy hair salon — so missed calls stop meaning empty chairs.",
     services: ["AI booking assistant (calls, DMs & website)", "Appointment reminders", "Facebook & Instagram content", "Google profile setup", "Simple website with online booking"],
@@ -18,7 +18,7 @@ export const starterCaseStudies = [
       {
         heading: "AI answers every call and message, 24/7",
         body: "We connect an AI booking assistant to the salon's phone, website and social DMs. It answers common questions (services, hours, location), offers open times, and books the appointment — even at 9 PM when the salon is closed. The owner sees every booking and can step in any time.",
-        imageUrl: "/work/hair-salon-booking.webp",
+        imageUrl: "https://fpomg14qc0re1wtw.public.blob.vercel-storage.com/work/hair-salon-booking.webp",
       },
       {
         heading: "Reminders that stop no-shows and bring clients back",
