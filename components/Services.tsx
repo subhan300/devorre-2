@@ -10,6 +10,17 @@ import type { SiteContent } from "@/lib/sanity"
 
 const Services = ({ content }: { content?: SiteContent | null }) => {
   const [servicesRef, servicesInView] = useIntersectionObserver()
+  const sanityServices =
+    content?.services?.filter((s) => s?.title && s?.description) || []
+  const serviceItems = sanityServices.length
+    ? sanityServices.map((s, i) => ({
+        ...servicesData.services[i % servicesData.services.length],
+        title: s.title!,
+        description: s.description!,
+        actionBtn: s.buttonLabel || servicesData.services[i % servicesData.services.length].actionBtn,
+        link: s.link || servicesData.services[i % servicesData.services.length].link,
+      }))
+    : servicesData.services
 
   return (
     <section id="services" className="w-full py-12 md:py-24 lg:py-32 bg-white" ref={servicesRef}>
@@ -21,7 +32,7 @@ const Services = ({ content }: { content?: SiteContent | null }) => {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-[42px]">
             <PageHeaderTitle
-              badge={servicesData.header.badge}
+              badge={content?.servicesBadge || servicesData.header.badge}
               title={content?.servicesTitle || servicesData.header.title}
               description={content?.servicesDescription || servicesData.header.description}
             />
@@ -30,7 +41,7 @@ const Services = ({ content }: { content?: SiteContent | null }) => {
 
         <section className="max-w-6xl mx-auto px-4 py-12">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {servicesData.services.map((service, i) => (
+            {serviceItems.map((service, i) => (
               <div
                 key={i}
                 className="group relative p-6 rounded-2xl bg-slate-50 border border-slate-50 backdrop-blur-lg shadow-xl transition-all hover:scale-[1.03] hover:shadow-2xl animate-fade-up flex flex-col"

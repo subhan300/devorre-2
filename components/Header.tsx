@@ -6,8 +6,21 @@ import { Globe, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { brandInfo,navLinks,ctaButtons } from "@/website-data/headerData";
 import Logo from "./Logo";
+import type { SiteContent } from "@/lib/sanity";
 
-const Header = () => {
+const Header = ({ content }: { content?: SiteContent | null }) => {
+  const nav =
+    content?.navLinks?.filter((l) => l?.label && l?.href) ||
+    navLinks.map((section) => ({
+      label: section.charAt(0).toUpperCase() + section.slice(1),
+      href: `#${section}`,
+    }));
+  const navItems = nav.length
+    ? nav
+    : navLinks.map((section) => ({
+        label: section.charAt(0).toUpperCase() + section.slice(1),
+        href: `#${section}`,
+      }));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -45,16 +58,16 @@ const Header = () => {
               {brandInfo.name}
             </span>
           </div> */}
-           <Logo />
+           <Logo brandName={content?.brandName} />
           {/* Desktop Nav */}
           <nav className="hidden lg:flex gap-6 xl:gap-8">
-            {navLinks.map((section) => (
+            {navItems.map((item) => (
               <Link
-                key={section}
-                href={`#${section}`}
+                key={item.href}
+                href={item.href!}
                 className="text-[16px] font-medium text-gray-300 hover:text-purple-400 transition-colors relative group"
               >
-                {section.charAt(0).toUpperCase() + section.slice(1)}
+                {item.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-400 transition-all group-hover:w-full"></span>
               </Link>
             ))}
@@ -62,9 +75,9 @@ const Header = () => {
 
           {/* Buttons */}
           <div className="flex items-center gap-2 md:gap-3">
-         <a  href={ctaButtons.contact.link} target="_blank" rel="noopener noreferrer">
+         <a  href={content?.headerCtaLink || ctaButtons.contact.link} target="_blank" rel="noopener noreferrer">
             <Button  className="hidden sm:flex rounded-lg text-white md:rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 transition-all hover:scale-105 shadow-lg text-xs md:text-sm px-3 md:px-4 py-1 md:py-2 h-8 md:h-9">
-              {ctaButtons.contact.label}
+              {content?.headerCtaLabel || ctaButtons.contact.label}
             </Button>
          </a>
             <button
@@ -81,14 +94,14 @@ const Header = () => {
         {mobileMenuOpen && (
           <div className="lg:hidden mt-4 pt-4 border-t border-purple-500/30 animate-fade-down">
             <nav className="flex flex-col space-y-3">
-              {navLinks.map((section) => (
+              {navItems.map((item) => (
                 <Link
-                  key={section}
-                  href={`#${section}`}
+                  key={item.href}
+                  href={item.href!}
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-sm font-medium text-gray-300 hover:text-purple-400 transition-colors py-2 px-2 rounded-lg hover:bg-purple-500/10"
                 >
-                  {section.charAt(0).toUpperCase() + section.slice(1)}
+                  {item.label}
                 </Link>
               ))}
               <div className="flex flex-col space-y-2 pt-2">
@@ -97,13 +110,13 @@ const Header = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className="inline-flex h-9 items-center justify-center rounded-xl border border-purple-500/50 bg-black/50 px-4 py-2 text-sm font-medium shadow-sm transition-all hover:bg-purple-500/10 hover:text-purple-400 text-gray-300"
                 >
-                  Contact
+                  {content?.mobileContactLabel || "Contact"}
                 </Link>
                 <Button
                   onClick={() => setMobileMenuOpen(false)}
                   className="rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg"
                 >
-                  {ctaButtons.mobile.label}
+                  {content?.mobileCtaLabel || ctaButtons.mobile.label}
                 </Button>
               </div>
             </nav>

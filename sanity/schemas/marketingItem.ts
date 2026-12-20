@@ -39,10 +39,20 @@ export default {
       options: { accept: "video/*" },
     },
     {
+      name: "videoUrl",
+      title: "Video URL (alternative to upload, e.g. Vercel Blob)",
+      type: "string",
+    },
+    {
       name: "posterImage",
       title: "Poster image (shown before play)",
       type: "image",
       options: { hotspot: true },
+    },
+    {
+      name: "posterUrl",
+      title: "Poster image URL (alternative to upload)",
+      type: "string",
     },
     {
       name: "date",

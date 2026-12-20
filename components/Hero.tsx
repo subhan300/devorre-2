@@ -55,12 +55,15 @@ const HeroSubtitle = ({ content }: { content?: SiteContent | null }) => (
     className="line-1 hidden sm:block text-base md:text-[18px] text-gray-300 overflow-hidden whitespace-nowrap border-r-2 border-purple-500 animate-typewriter"
   >
     <span className="hidden sm:inline">{content?.heroSubtitle || heroData.subtitle.full}</span>
-    <span className="sm:hidden">{content?.heroSubtitle || heroData.subtitle.mobile}</span>
+    <span className="sm:hidden">{content?.heroSubtitleMobile || heroData.subtitle.mobile}</span>
   </p>
 );
 
 
-const HeroButtons = () => {
+const HeroButtons = ({ content }: { content?: SiteContent | null }) => {
+  const buttons =
+    content?.heroButtons?.filter((b) => b?.label && b?.link) || [];
+  const items = buttons.length ? buttons : heroData.buttons;
   
 
   return (
@@ -68,10 +71,10 @@ const HeroButtons = () => {
       className="flex justify-center items-center flex-col sm:flex-row gap-4 animate-fade-up"
       style={{ animationDelay: "1000ms" }}
     >
-      {heroData.buttons.map((btn, idx) => (
+      {items.map((btn, idx) => (
         <a
           key={idx}
-          href={btn.link}
+          href={btn.link!}
           {...(isExternal(btn.link) && {
             target: "_blank",
             rel: "noopener noreferrer",
@@ -117,18 +120,22 @@ const HeroButtons = () => {
 
 
 // Stats
-const HeroStats = () => (
+const HeroStats = ({ content }: { content?: SiteContent | null }) => {
+  const stats = content?.heroStats?.filter((s) => s?.number && s?.label) || [];
+  const items = stats.length ? stats : heroData.stats;
+  return (
   <div className="flex flex-wrap justify-center gap-6 pt-6 animate-fade-up" style={{ animationDelay: '1200ms' }}>
-    {heroData.stats.map((stat, index) => (
+    {items.map((stat, index) => (
       <div key={index} className="text-center group">
-        <div className={`text-[28px] 2xl:text-[28px] font-bold text-${stat.color}-400 group-hover:scale-110 transition-transform duration-300`}>
+        <div className={`text-[28px] 2xl:text-[28px] font-bold text-${stat.color || "purple"}-400 group-hover:scale-110 transition-transform duration-300`}>
           {stat.number}
         </div>
         <div className="text-[14px] text-gray-400 group-hover:text-white transition-colors">{stat.label}</div>
       </div>
     ))}
   </div>
-);
+  );
+};
 
 // Hero Section
 const HeroSection = ({ content }: { content?: SiteContent | null }) => (
@@ -141,8 +148,8 @@ const HeroSection = ({ content }: { content?: SiteContent | null }) => (
           <HeroSubtitle content={content} />
         </div>
         <div className="mt-[32px]">
-          <HeroButtons />
-          <HeroStats />
+          <HeroButtons content={content} />
+          <HeroStats content={content} />
         </div>
       </div>
     </div>

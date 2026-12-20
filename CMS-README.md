@@ -1,32 +1,37 @@
 # Devvore CMS (Sanity) — how to edit devvore.com yourself
 
 Sanity project `e2xw6p0f`, dataset `production`. The editing screen
-(Sanity Studio) is built into the website.
+(Sanity Studio) is built into the website: **https://devvore.com/studio**
+(sign in with the same Google account used at sanity.io/manage).
 
-## Open the editor
+## What is editable in Sanity
 
-1. Go to **https://devvore.com/studio**
-2. Sign in with the **same Google account** you used at sanity.io/manage.
-   No separate password.
+- **Site Content** (one document, grouped tabs): SEO title/description,
+  header/nav + buttons, hero title/subtitle/buttons/stats, services heading
+  + cards, marketing heading + text under videos, features tabs, portfolio
+  heading + projects, testimonials, bottom CTA, footer text/links/socials.
+- **Marketing Item** (one document each): videos and tip cards in
+  "Latest from Devvore" — upload MP4 or paste a video URL, title, caption,
+  Order (1 = first), Publish. Live on the site within about a minute.
 
-## Daily use
+Every field falls back to the built-in website content when empty, and the
+whole site falls back if Sanity is unreachable — editing cannot blank the site.
 
-- **Add a video:** Marketing Item → Create → upload MP4, add title +
-  caption, Order = 1 (shown first) → **Publish**. It appears on
-  devvore.com within about a minute. No code, no deploy.
-- **Change text:** Site Content → Create (one document only) → edit
-  hero/services/CTA text → **Publish**. Empty fields keep the built-in
-  website text.
-- **Remove/reorder:** delete the item, or change its Order number,
-  then Publish.
+## One-time seed (fills Studio with the current live content)
+
+1. sanity.io/manage → project `e2xw6p0f` → API → Tokens → Add API token,
+   name `seed`, permissions **Editor**, copy the token.
+2. `SANITY_WRITE_TOKEN=<token> node scripts/seed-sanity.mjs`
+   (add `--upload-videos` to also copy the 2 marketing videos/posters into
+   Sanity assets; by default their working Vercel Blob URLs are kept).
+3. Delete the token in Sanity after seeding.
+
+Portfolio cover/popup images stay built-in until an image is uploaded on the
+project in Studio (empty image = built-in image).
 
 ## Notes
 
-- Videos uploaded in Sanity are hosted by Sanity (free tier is fine to start).
-- If Sanity has no marketing items, the site falls back to
-  `website-data/marketingData.ts`, so the section never goes empty.
-- CORS: in sanity.io/manage → project → API → CORS origins, make sure
-  `https://devvore.com` is added (allow credentials). Without it the
-  Studio login/data calls are blocked by the browser.
-- Env vars on Vercel (devorre-2): `NEXT_PUBLIC_SANITY_PROJECT_ID=e2xw6p0f`,
+- CORS: sanity.io/manage → project → API → CORS origins must include
+  `https://devvore.com` (allow credentials) for Studio login.
+- Vercel env (devorre-2): `NEXT_PUBLIC_SANITY_PROJECT_ID=e2xw6p0f`,
   `NEXT_PUBLIC_SANITY_DATASET=production`.

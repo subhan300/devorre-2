@@ -9,11 +9,12 @@ interface Project {
   id: number
   title: string
   category: string
-  image: string
+  image: any
   description: string
   technologies: string[]
   liveUrl: string
   githubUrl: string
+  modalImages?: any[]
 }
 
 interface PortfolioModalProps {
@@ -47,11 +48,21 @@ const PortfolioModal = ({ project, onClose }: PortfolioModalProps) => {
           <X className="h-5 w-5" />
         </button>
         <div className="relative h-[350px] md:h-[400px] overflow-hidden">
-          <Image
-            src={projectImages[currentImageIndex]}
-            alt={`${project.title} screenshot ${currentImageIndex + 1}`}
-            className="w-full h-full object-cover"
-          />
+          {typeof projectImages[currentImageIndex] === "string" ? (
+            // Sanity-hosted image URL
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={projectImages[currentImageIndex]}
+              alt={`${project.title} screenshot ${currentImageIndex + 1}`}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <Image
+              src={projectImages[currentImageIndex]}
+              alt={`${project.title} screenshot ${currentImageIndex + 1}`}
+              className="w-full h-full object-cover"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
           <button
             onClick={prevImage}

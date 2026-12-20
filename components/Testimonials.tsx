@@ -4,9 +4,13 @@ import useIntersectionObserver from "@/hooks/useIntersectionObserver"
 import { Avatar } from "./ui/avatar"
 import PageHeaderTitle from "./PageHeaderTtitle"
 import { testimonialsData,testimonialsHeader } from "@/website-data/testimonalData"
+import type { SiteContent } from "@/lib/sanity"
 
-const Testimonials = () => {
+const Testimonials = ({ content }: { content?: SiteContent | null }) => {
   const [testimonialsRef, testimonialsInView] = useIntersectionObserver()
+  const sanityItems =
+    content?.testimonials?.filter((t) => t?.quote && t?.author) || []
+  const items = sanityItems.length ? sanityItems : testimonialsData
 
   return (
     <section id="testimonials" className="w-full py-12 md:py-24 lg:py-32 bg-background" ref={testimonialsRef}>
@@ -17,13 +21,15 @@ const Testimonials = () => {
           <PageHeaderTitle
             classTitle="dark:text-foreground"
             classDescription="text-muted-foreground"
-            badge={testimonialsHeader.badge}
-            title={testimonialsHeader.title}
-            description={testimonialsHeader.description}
+            badge={content?.testimonialsBadge || testimonialsHeader.badge}
+            title={content?.testimonialsTitle || testimonialsHeader.title}
+            description={
+              content?.testimonialsDescription || testimonialsHeader.description
+            }
           />
         </div>
         <div className="mx-auto grid max-w-5xl gap-4 md:gap-6 py-8 md:py-12 lg:grid-cols-2">
-          {testimonialsData.map((testimonial, index) => (
+          {items.map((testimonial, index) => (
             <TestimonialCard testimonial={testimonial} index={index} key={index} />
           ))}
         </div>

@@ -1,0 +1,450 @@
+{
+  "siteContent": {
+    "_id": "siteContent",
+    "_type": "siteContent",
+    "seoTitle": "Devvore — Websites, AI Booking & Marketing for Niagara Local Businesses",
+    "seoDescription": "Devvore builds websites, AI booking assistants and Facebook/Instagram marketing for Niagara-area local businesses. More calls, more bookings, less missed work.",
+    "brandName": "Devvore",
+    "navLinks": [
+      {
+        "_key": "nav1",
+        "label": "Services",
+        "href": "#services"
+      },
+      {
+        "_key": "nav2",
+        "label": "Marketing",
+        "href": "#marketing"
+      },
+      {
+        "_key": "nav3",
+        "label": "Features",
+        "href": "#features"
+      },
+      {
+        "_key": "nav4",
+        "label": "Portfolio",
+        "href": "#portfolio"
+      },
+      {
+        "_key": "nav5",
+        "label": "Testimonials",
+        "href": "#testimonials"
+      }
+    ],
+    "headerCtaLabel": "Contact Now",
+    "headerCtaLink": "https://calendly.com/subhan-akram2400/30min",
+    "mobileContactLabel": "Contact",
+    "mobileCtaLabel": "Get Started",
+    "heroBadge": "Niagara local businesses",
+    "heroTitle": "More calls. More bookings.\nWebsites & AI booking for\nNiagara local businesses",
+    "heroSubtitle": "Websites, AI booking assistants and marketing that bring you customers",
+    "heroSubtitleMobile": "Websites, AI booking & marketing",
+    "heroButtons": [
+      {
+        "_key": "hb1",
+        "label": "Book a Free Call",
+        "icon": "arrow-right",
+        "variant": "primary",
+        "link": "https://calendly.com/subhan-akram2400/30min"
+      },
+      {
+        "_key": "hb2",
+        "label": "See Our Marketing",
+        "icon": "arrow-long",
+        "variant": "outline",
+        "link": "#marketing"
+      }
+    ],
+    "heroStats": [
+      {
+        "_key": "hs1",
+        "number": "30+",
+        "label": "Apps & sites shipped",
+        "color": "purple"
+      },
+      {
+        "_key": "hs2",
+        "number": "Niagara",
+        "label": "Service area",
+        "color": "pink"
+      },
+      {
+        "_key": "hs3",
+        "number": "24/7",
+        "label": "AI booking assistant",
+        "color": "violet"
+      }
+    ],
+    "servicesBadge": "Services",
+    "servicesTitle": "What Devvore builds for you",
+    "servicesDescription": "For Niagara-area home-service and local businesses: roofing, HVAC, plumbing, renovation, salons, barbers and clinics.",
+    "services": [
+      {
+        "_key": "svc1",
+        "title": "Websites That Bring Customers",
+        "description": "Fast, clear websites that say what you do, where you work, and how to book or call — in seconds.",
+        "buttonLabel": "Book a call",
+        "link": "https://calendly.com/subhan-akram2400/30min"
+      },
+      {
+        "_key": "svc2",
+        "title": "AI Booking Assistant",
+        "description": "Answers questions, books appointments and sends reminders 24/7 — so missed calls stop meaning missed jobs.",
+        "buttonLabel": "Book a call",
+        "link": "https://calendly.com/subhan-akram2400/30min"
+      },
+      {
+        "_key": "svc3",
+        "title": "Facebook & Instagram Marketing",
+        "description": "Posts, short videos and local marketing that turn nearby scrollers into messages and bookings.",
+        "buttonLabel": "Book a call",
+        "link": "https://calendly.com/subhan-akram2400/30min"
+      },
+      {
+        "_key": "svc4",
+        "title": "Video & Content",
+        "description": "Short marketing videos and content for your social pages, made to show your work and win trust.",
+        "buttonLabel": "Book a call",
+        "link": "https://calendly.com/subhan-akram2400/30min"
+      }
+    ],
+    "marketingBadge": "Latest from Devvore",
+    "marketingTitle": "Marketing content for local businesses",
+    "marketingDescription": "Short videos and practical tips on getting more calls, messages and bookings — the same content we post on Facebook and Instagram.",
+    "marketingFooterPrefix": "Want this for your business? DM",
+    "marketingFooterStrong": "\"START\"",
+    "marketingFooterSuffix": "on Facebook or Instagram, or book a call below.",
+    "featuresBadge": "Features",
+    "featuresTitle": "Why Choose Devvore?",
+    "featuresDescription": "We combine cutting-edge technology with creative design to deliver exceptional digital experiences.",
+    "featureTabs": [
+      {
+        "_key": "tab1",
+        "value": "ai",
+        "label": "Generative AI",
+        "items": [
+          {
+            "_key": "ai1",
+            "title": "Custom Chatbots",
+            "description": "We create intelligent chatbots tailored to enhance customer engagement and streamline operations."
+          },
+          {
+            "_key": "ai2",
+            "title": "Bespoke AI Solutions",
+            "description": "We develop custom AI tools designed to meet your specific business requirements."
+          },
+          {
+            "_key": "ai3",
+            "title": "AI Content Generation",
+            "description": "Automates creation of high-quality text, images, and multimedia content."
+          },
+          {
+            "_key": "ai4",
+            "title": "Chatbots & Assistants",
+            "description": "Builds smart, responsive assistants to elevate user experience and support."
+          },
+          {
+            "_key": "ai5",
+            "title": "Data Analysis with AI",
+            "description": "Processes large datasets to deliver actionable insights with speed and precision."
+          }
+        ]
+      },
+      {
+        "_key": "tab2",
+        "value": "websites",
+        "label": "Websites",
+        "items": [
+          {
+            "_key": "web1",
+            "title": "Captivating Design",
+            "description": "Creates visually stunning websites that attract and engage every visitor."
+          },
+          {
+            "_key": "web2",
+            "title": "Responsive Design",
+            "description": "Adapts flawlessly to all devices for a stunning, user-friendly experience."
+          },
+          {
+            "_key": "web3",
+            "title": "SEO Optimization",
+            "description": "Boosts visibility and rankings with industry-leading SEO practices."
+          },
+          {
+            "_key": "web4",
+            "title": "Fast Performance",
+            "description": "Delivers lightning-fast load times for superior user experience and SEO."
+          },
+          {
+            "_key": "web5",
+            "title": "Content Management",
+            "description": "Simplifies content updates with intuitive, non-technical systems."
+          }
+        ]
+      },
+      {
+        "_key": "tab3",
+        "value": "saas",
+        "label": "SaaS Products",
+        "items": [
+          {
+            "_key": "saas1",
+            "title": "Custom Software Tools",
+            "description": "We create tailored software solutions to meet your unique business needs."
+          },
+          {
+            "_key": "saas2",
+            "title": "Comprehensive SaaS Development",
+            "description": "Delivers innovative SaaS products and applications for all industries."
+          },
+          {
+            "_key": "saas3",
+            "title": "AWS Feature Integration",
+            "description": "Uses AWS tools for enhanced scalability, security, and performance."
+          },
+          {
+            "_key": "saas4",
+            "title": "Scalable Architecture",
+            "description": "Builds solutions that grow seamlessly with your business."
+          },
+          {
+            "_key": "saas5",
+            "title": "Ongoing Support",
+            "description": "Provides continuous maintenance for reliable performance."
+          }
+        ]
+      }
+    ],
+    "portfolioBadge": "Portfolio",
+    "portfolioTitle": "Our Recent Work",
+    "portfolioDescription": "Explore a curated selection of our recent projects that showcase our capabilities in delivering high-quality digital solutions.",
+    "portfolioProjects": [
+      {
+        "_key": "proj1",
+        "title": "Property Management System",
+        "category": "SaaS Product",
+        "description": "A complete property management platform enabling property owners and managers to track issues through a ticketing system, receive real-time notifications, and monitor the progress of each request efficiently.",
+        "technologies": [
+          "React JS",
+          "Node JS",
+          "MUI",
+          "MongoDB",
+          "Socket.io"
+        ],
+        "liveUrl": "https://example.com",
+        "githubUrl": "https://github.com/example"
+      },
+      {
+        "_key": "proj2",
+        "title": "ForEach Labs Landing Page",
+        "category": "Web Development",
+        "description": "Designed and developed a clean, conversion-focused landing page for ForEach Labs to showcase their web development services and expertise.",
+        "technologies": [
+          "Gatsby",
+          "CSS",
+          "Vercel"
+        ],
+        "liveUrl": "https://example.com",
+        "githubUrl": "https://github.com/example"
+      },
+      {
+        "_key": "proj3",
+        "title": "Hotel Design Landing Page",
+        "category": "Web Application",
+        "description": "A visually rich and responsive landing page for a hotel design agency, highlighting their portfolio, services, and unique selling points.",
+        "technologies": [
+          "Gatsby",
+          "CSS",
+          "Vercel"
+        ],
+        "liveUrl": "https://example.com",
+        "githubUrl": "https://github.com/example"
+      },
+      {
+        "_key": "proj4",
+        "title": "Clothing Management System",
+        "category": "SaaS Product",
+        "description": "A robust SaaS platform for managing inventory, sales, and customer interactions in the clothing industry. Includes role-based dashboards, business analytics, and real-time updates.",
+        "technologies": [
+          "React",
+          "Express.js",
+          "Node.js",
+          "MongoDB"
+        ],
+        "liveUrl": "https://example.com",
+        "githubUrl": "https://github.com/example"
+      },
+      {
+        "_key": "proj5",
+        "title": "Interactive Landing Page",
+        "category": "Web Development",
+        "description": "A dynamic and creative landing page built with Webflow, allowing clients to explore layout ideas and design inspiration for custom solutions.",
+        "technologies": [
+          "Webflow"
+        ],
+        "liveUrl": "https://example.com",
+        "githubUrl": "https://github.com/example"
+      },
+      {
+        "_key": "proj6",
+        "title": "EF SET UI Replica",
+        "category": "Web Development",
+        "description": "A professional replica of the EFSET.com website, including English testing flows, sleek UI, and seamless content integration using Contentful.",
+        "technologies": [
+          "React",
+          "GraphQL",
+          "Contentful"
+        ],
+        "liveUrl": "https://example.com",
+        "githubUrl": "https://github.com/example"
+      }
+    ],
+    "testimonialsBadge": "Testimonials",
+    "testimonialsTitle": "What Our Clients Say",
+    "testimonialsDescription": "Don't just take our word for it. Here's what our clients have to say about working with us.",
+    "testimonials": [
+      {
+        "_key": "testi1",
+        "quote": "Excellent work. Subhan delivered my project on time and was very helpful in solving some local configuration issues that I was having. I will be hiring him again for future projects.",
+        "author": "lagunaslick",
+        "company": "Consultency Agenecy",
+        "country": "United States"
+      },
+      {
+        "_key": "testi2",
+        "quote": "Very responsive, and quick to make fixes or add features within scope.",
+        "author": "kevinjcotton",
+        "company": "Logistics Pro",
+        "country": "Japan"
+      },
+      {
+        "_key": "testi3",
+        "quote": "Outstanding work on my React/Node.js app. Delivered quality frontend and complex backend with great communication. Extra tasks included for free!!! Highly recommended!",
+        "author": "Andrew",
+        "company": "web Solutions",
+        "country": "Germany"
+      },
+      {
+        "_key": "testi4",
+        "quote": "Excellent service, you have successfully completed my application, I highly recommend him.",
+        "author": "Amaury Javier",
+        "company": "Global Retail",
+        "country": "Venezuela"
+      },
+      {
+        "_key": "testi5",
+        "quote": "It was very fast and clean. I am also a developer so it was an easy transition",
+        "author": "Henery Klan",
+        "company": "Private Business",
+        "country": "Mexico"
+      },
+      {
+        "_key": "testi6",
+        "quote": "Great work :)",
+        "author": "Peter Morong",
+        "company": "Private Business",
+        "country": "Czech Republic"
+      },
+      {
+        "_key": "testi7",
+        "quote": "A fantastic experience working with Devvore. Professional, efficient, and highly recommended!",
+        "author": "Hansadema",
+        "company": "Private Business",
+        "country": "Netherlands"
+      },
+      {
+        "_key": "testi8",
+        "quote": "Exceptional service with seamless execution. Highly satisfied, no issues encountered.",
+        "author": "Hansadema",
+        "company": "Virtual Lab",
+        "country": "Czech Republic"
+      }
+    ],
+    "ctaTitle": "Ready for more calls and bookings?",
+    "ctaDescription": "Book a free call, or DM \"START\" on Facebook or Instagram and tell us what kind of business you run.",
+    "ctaButtonLabel": "Book a Free Call",
+    "ctaButtonLink": "https://calendly.com/subhan-akram2400/30min",
+    "ctaFacebookLabel": "Message Devvore on Facebook",
+    "ctaFacebookLink": "https://www.facebook.com/profile.php?id=61596595530533",
+    "ctaNote": "No prices quoted online — we first understand your business, then recommend the right plan.",
+    "footerBrand": "Devvore",
+    "footerTagline": "Websites, AI booking & marketing for Niagara local businesses.",
+    "footerLinks": [
+      {
+        "_key": "fl1",
+        "label": "Services",
+        "href": "#services"
+      },
+      {
+        "_key": "fl2",
+        "label": "Marketing",
+        "href": "#marketing"
+      },
+      {
+        "_key": "fl3",
+        "label": "Work",
+        "href": "#portfolio"
+      },
+      {
+        "_key": "fl4",
+        "label": "Contact",
+        "href": "#contact"
+      }
+    ],
+    "socialLinks": [
+      {
+        "_key": "soc1",
+        "label": "Facebook",
+        "href": "https://www.facebook.com/profile.php?id=61596595530533"
+      },
+      {
+        "_key": "soc2",
+        "label": "Instagram",
+        "href": "https://www.instagram.com/devvoremarketingclub/"
+      }
+    ]
+  },
+  "marketingItems": [
+    {
+      "_id": "marketing-pharmacy",
+      "_type": "marketingItem",
+      "title": "Nobody knows your business?",
+      "type": "video",
+      "caption": "A pharmacy story: great service, but nobody knew them. Facebook ads put them in front of local people — now people know them and trust them. DM \"START\" to do the same for your business.",
+      "videoUrl": "https://fpomg14qc0re1wtw.public.blob.vercel-storage.com/marketing/devvore-pharmacy.mp4",
+      "posterUrl": "https://fpomg14qc0re1wtw.public.blob.vercel-storage.com/marketing/devvore-pharmacy-poster.jpg",
+      "date": "Dec 19, 2026",
+      "order": 1
+    },
+    {
+      "_id": "marketing-great-service",
+      "_type": "marketingItem",
+      "title": "Great service. No customers?",
+      "type": "video",
+      "caption": "We run Facebook & Instagram marketing for local businesses — more messages, more bookings, more customers.",
+      "videoUrl": "https://fpomg14qc0re1wtw.public.blob.vercel-storage.com/marketing/devvore-marketing.mp4",
+      "posterUrl": "https://fpomg14qc0re1wtw.public.blob.vercel-storage.com/marketing/devvore-marketing-poster.jpg",
+      "date": "Dec 17, 2026",
+      "order": 2
+    },
+    {
+      "_id": "marketing-missed-calls",
+      "_type": "marketingItem",
+      "title": "Missed calls can mean missed jobs",
+      "type": "tip",
+      "caption": "When your team is busy, an AI booking assistant can answer questions, book appointments and send reminders 24/7.",
+      "date": "Dec 17, 2026",
+      "order": 3
+    },
+    {
+      "_id": "marketing-3-questions",
+      "_type": "marketingItem",
+      "title": "Your website should answer 3 questions fast",
+      "type": "tip",
+      "caption": "What do you do? Where do you work? How do I book or call? If visitors have to hunt for those answers, many will leave.",
+      "date": "Dec 17, 2026",
+      "order": 4
+    }
+  ]
+}

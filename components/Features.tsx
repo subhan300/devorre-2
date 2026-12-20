@@ -6,10 +6,31 @@ import useIntersectionObserver from "@/hooks/useIntersectionObserver"
 import { Badge } from "./ui/badge"
 import { Typography } from "./ui/Typography"
 import PageHeaderTitle from "./PageHeaderTtitle"
-import { tabWebsite,tabAi,tabSaas } from "@/website-data/featureData"
+import { tabWebsite,tabAi,tabSaas,tabLabels } from "@/website-data/featureData"
+import type { SiteContent } from "@/lib/sanity"
 
-const Features = () => {
+const Features = ({ content }: { content?: SiteContent | null }) => {
   const [featuresRef, featuresInView] = useIntersectionObserver()
+  const sanityTabs =
+    content?.featureTabs?.filter(
+      (t) => t?.value && t?.label && t?.items?.length
+    ) || []
+  const tabs = sanityTabs.length
+    ? sanityTabs.map((t) => ({
+        value: t.value!,
+        label: t.label!,
+        items: (t.items || [])
+          .filter((i) => i?.title && i?.description)
+          .map((i) => ({ title: i.title!, description: i.description! })),
+      }))
+    : [
+        { value: "ai", label: "Generative AI", items: tabAi },
+        { value: "websites", label: "Websites", items: tabWebsite },
+        { value: "saas", label: "SaaS Products", items: tabSaas },
+      ]
+  const defaultTab = tabs.some((t) => t.value === "websites")
+    ? "websites"
+    : tabs[0].value
 
   return (
     <section id="features" className="w-full py-12 md:py-24 lg:py-32 bg-background text-foreground" ref={featuresRef}>
@@ -19,27 +40,28 @@ const Features = () => {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <PageHeaderTitle
             classTitle="dark:text-foreground"
-            badge="Features"
-            title="Why Choose Devvore?"
-            description="We combine cutting-edge technology with creative design to deliver exceptional digital experiences."
+            badge={content?.featuresBadge || "Features"}
+            title={content?.featuresTitle || "Why Choose Devvore?"}
+            description={
+              content?.featuresDescription ||
+              "We combine cutting-edge technology with creative design to deliver exceptional digital experiences."
+            }
           />
         </div>
         <div className="mx-auto grid max-w-[1120px] gap-[48px] sm:gap-4 md:gap-[48px] py-8 md:py-12 lg:grid-cols-2">
-          <Tabs defaultValue="websites" className="w-full animate-fade-up">
+          <Tabs defaultValue={defaultTab} className="w-full animate-fade-up">
             <TabsList className="grid text-[12px] w-full grid-cols-3">
-              <TabsTrigger value="ai">Generative AI</TabsTrigger>
-              <TabsTrigger value="websites">Websites</TabsTrigger>
-              <TabsTrigger value="saas">SaaS Products</TabsTrigger>
+              {tabs.map((tab) => (
+                <TabsTrigger key={tab.value} value={tab.value}>
+                  {tab.label}
+                </TabsTrigger>
+              ))}
             </TabsList>
-            <TabsContent value="ai" className="mt-6 space-y-4">
-              <TabContentComponent features={tabAi} />
-            </TabsContent>
-            <TabsContent value="websites" className="mt-6 space-y-4">
-              <TabContentComponent features={tabWebsite} />
-            </TabsContent>
-            <TabsContent value="saas" className="mt-6 space-y-4">
-              <TabContentComponent features={tabSaas} />
-            </TabsContent>
+            {tabs.map((tab) => (
+              <TabsContent key={tab.value} value={tab.value} className="mt-6 space-y-4">
+                <TabContentComponent features={tab.items} />
+              </TabsContent>
+            ))}
           </Tabs>
           <RightSide />
         </div>

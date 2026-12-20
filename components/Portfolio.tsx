@@ -9,6 +9,7 @@ import PageHeaderTitle from "./PageHeaderTtitle"
 import { portfolioHeader,portfolioProjects } from "@/website-data/portfolioData"
 import { ApexcareproDashboard } from "@/app/assets"
 import Image from "next/image"
+import type { SiteContent } from "@/lib/sanity"
 
 interface Project {
   id: number
@@ -20,11 +21,36 @@ interface Project {
   githubUrl: string,
   isImage?:boolean,
   image:any,
+  modalImages?: any[],
 }
 
-const Portfolio = () => {
+const Portfolio = ({ content }: { content?: SiteContent | null }) => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [portfolioRef, portfolioInView] = useIntersectionObserver()
+  const sanityProjects =
+    content?.portfolioProjects?.filter((p) => p?.title && p?.description) ||
+    []
+  const projects: Project[] = sanityProjects.length
+    ? sanityProjects.map((p, i) => {
+        const fallback =
+          portfolioProjects[i % portfolioProjects.length] as any
+        return {
+          id: i + 1,
+          title: p.title!,
+          category: p.category || fallback.category,
+          description: p.description!,
+          technologies: p.technologies?.length
+            ? p.technologies
+            : fallback.technologies,
+          liveUrl: p.liveUrl || fallback.liveUrl,
+          githubUrl: p.githubUrl || fallback.githubUrl,
+          image: p.imageUrl || fallback.image,
+          modalImages: p.modalImageUrls?.length
+            ? p.modalImageUrls
+            : fallback.modalImages,
+        }
+      })
+    : (portfolioProjects as any)
  
   return (
     <>
@@ -40,13 +66,15 @@ const Portfolio = () => {
         >
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <PageHeaderTitle
-              badge={portfolioHeader.badge}
-              title={portfolioHeader.title}
-              description={portfolioHeader.description}
+              badge={content?.portfolioBadge || portfolioHeader.badge}
+              title={content?.portfolioTitle || portfolioHeader.title}
+              description={
+                content?.portfolioDescription || portfolioHeader.description
+              }
             />
           </div>
           <div className="flex flex-start gap-[22px] mt-[22px] flex-wrap">
-            {portfolioProjects.map((project) => (
+            {projects.map((project) => (
              <Card
                 key={project.id}
                 className="group w-full sm:w-[48%] bg-gray-200 xl:w-[32%] cursor-pointer overflow-hidden border-0 !border-none bg-transparent shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105"
@@ -55,11 +83,21 @@ const Portfolio = () => {
 
                 <div className="relative overflow-hidden">
                    <div className="bg-gray-100  h-[280px]">
-                      <Image
-                    src={project.image}
-                    alt={`${project.title} screenshot`}
-                    className="w-full h-full object-cover object-left transition-transform duration-500 group-hover:scale-110"
-                  />
+                      {typeof project.image === "string" ? (
+                        // Sanity-hosted image URL
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={project.image}
+                          alt={`${project.title} screenshot`}
+                          className="w-full h-full object-cover object-left transition-transform duration-500 group-hover:scale-110"
+                        />
+                      ) : (
+                        <Image
+                          src={project.image}
+                          alt={`${project.title} screenshot`}
+                          className="w-full h-full object-cover object-left transition-transform duration-500 group-hover:scale-110"
+                        />
+                      )}
                    </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">

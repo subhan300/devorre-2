@@ -19,18 +19,18 @@ const CTA = ({ content }: { content?: SiteContent | null }) => {
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="https://calendly.com/subhan-akram2400/30min" target="_blank" rel="noopener noreferrer">
+          <a href={content?.ctaButtonLink || "https://calendly.com/subhan-akram2400/30min"} target="_blank" rel="noopener noreferrer">
             <Button size="lg" className="w-full sm:w-auto bg-white text-purple-700 font-semibold hover:bg-white/90 transition">
-              {ctaData.buttonText}
+              {content?.ctaButtonLabel || ctaData.buttonText}
             </Button>
           </a>
-          <a href="https://www.facebook.com/profile.php?id=61596595530533" target="_blank" rel="noopener noreferrer">
+          <a href={content?.ctaFacebookLink || "https://www.facebook.com/profile.php?id=61596595530533"} target="_blank" rel="noopener noreferrer">
             <Button size="lg" variant="outline" className="w-full sm:w-auto bg-white/10 hover:bg-white/20 border-white/50 text-white">
-              Message Devvore on Facebook
+              {content?.ctaFacebookLabel || "Message Devvore on Facebook"}
             </Button>
           </a>
         </div>
-        <p className="text-sm text-white/70">{ctaData.note}</p>
+        <p className="text-sm text-white/70">{content?.ctaNote || ctaData.note}</p>
       </div>
     </section>
   )

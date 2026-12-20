@@ -1,8 +1,9 @@
 import { marketingData } from "@/website-data/marketingData"
 import { getSanityMarketingPosts } from "@/lib/sanity"
 import PageHeaderTitle from "./PageHeaderTtitle"
+import type { SiteContent } from "@/lib/sanity"
 
-const Marketing = async () => {
+const Marketing = async ({ content }: { content?: SiteContent | null }) => {
   // If Sanity is set up and has marketing items, use those.
   // Otherwise fall back to the built-in posts in website-data/marketingData.ts.
   const sanityPosts = await getSanityMarketingPosts()
@@ -12,9 +13,9 @@ const Marketing = async () => {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <PageHeaderTitle
-            badge={marketingData.badge}
-            title={marketingData.title}
-            description={marketingData.description}
+            badge={content?.marketingBadge || marketingData.badge}
+            title={content?.marketingTitle || marketingData.title}
+            description={content?.marketingDescription || marketingData.description}
           />
         </div>
 
@@ -53,8 +54,10 @@ const Marketing = async () => {
         </div>
 
         <p className="text-center text-sm text-gray-500">
-          Want this for your business? DM <strong>&quot;START&quot;</strong> on Facebook or
-          Instagram, or book a call below.
+          {content?.marketingFooterPrefix || "Want this for your business? DM"}{" "}
+          <strong>{content?.marketingFooterStrong || '\u0022START\u0022'}</strong>{" "}
+          {content?.marketingFooterSuffix ||
+            "on Facebook or Instagram, or book a call below."}
         </p>
       </div>
     </section>

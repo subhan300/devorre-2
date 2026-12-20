@@ -16,18 +16,18 @@ export default async function Home() {
   const content = await getSanitySiteContent()
   return (
     <div className="flex flex-col min-h-screen max-w-[1700px] mx-auto">
-      <Header />
+      <Header content={content} />
       <main className="flex-1">
         <Hero content={content} />
         <Services content={content} />
-        <Marketing />
-        <Features />
-        <Portfolio />
+        <Marketing content={content} />
+        <Features content={content} />
+        <Portfolio content={content} />
         {/* <Pricing /> */}
-        <Testimonials />
+        <Testimonials content={content} />
         <CTA content={content} />
       </main>
-      <Footer />
+      <Footer content={content} />
     </div>
   )
 }
