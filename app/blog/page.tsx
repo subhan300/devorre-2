@@ -34,10 +34,10 @@ export default async function BlogPage() {
       <Header content={content} />
       <main className="flex-1 pt-36 md:pt-44 pb-20">
         <div className="container mx-auto max-w-6xl px-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-white">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.02em] text-gray-900 dark:text-white">
             Blog
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-gray-300">
+          <p className="mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-300">
             Practical tips on getting more calls, messages and bookings for
             your Niagara local business.
           </p>
@@ -45,7 +45,7 @@ export default async function BlogPage() {
             {posts.map((post) => (
               <article
                 key={post.slug}
-                className="flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-xl"
+                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 shadow-xl"
               >
                 {post.coverImageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -60,11 +60,11 @@ export default async function BlogPage() {
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     {formatDate(post.publishedAt)}
                     {post.category ? ` · ${post.category}` : ""}
                   </p>
-                  <h2 data-sanity={sanityAttr(post._id,"blogPost","title")} className="mt-2 text-xl font-bold text-gray-900">
+                  <h2 data-sanity={sanityAttr(post._id,"blogPost","title")} className="mt-2 text-xl font-bold text-gray-900 dark:text-white">
                     <Link
                       href={`/blog/${post.slug}`}
                       className="hover:text-purple-700"
@@ -73,7 +73,7 @@ export default async function BlogPage() {
                     </Link>
                   </h2>
                   {post.excerpt ? (
-                    <p className="mt-3 flex-1 text-gray-600">{post.excerpt}</p>
+                    <p className="mt-3 flex-1 text-gray-600 dark:text-gray-400">{post.excerpt}</p>
                   ) : null}
                   <Link
                     href={`/blog/${post.slug}`}

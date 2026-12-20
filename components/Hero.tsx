@@ -10,7 +10,7 @@ import { isExternal } from 'util/types';
 
 // Background component
 const HeroBackground = () => (
-  <div className="absolute inset-0 bg-gradient-to-br from-black to-purple-900/20">
+  <div className="absolute inset-0 bg-gradient-to-br from-[#F8F6F1] to-purple-100/60 dark:from-black dark:to-purple-900/20">
     <div className="absolute inset-0 opacity-10 bg-[linear-gradient(rgba(147,51,234,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(147,51,234,0.1)_1px,transparent_1px)] bg-[size:50px_50px] animate-pulse"></div>
     <div className="absolute top-20 left-10 w-80 h-80 bg-gradient-to-r from-purple-500/20 to-violet-500/20 rounded-full blur-3xl animate-float-slow"></div>
     <div className="absolute bottom-20 right-10 w-80 h-80 bg-gradient-to-r from-pink-500/15 to-purple-500/15 rounded-full blur-3xl animate-float-delayed"></div>
@@ -24,12 +24,12 @@ const HeroTitle = ({ content }: { content?: SiteContent | null }) => {
     ? content.heroTitle.split("\n").filter(Boolean)
     : heroData.titleLines;
   return (
-  <h1 data-sanity={siteAttr(content,"heroTitle")} className="text-[28px] [&>span]:leading-[42px] md:[&>span]:leading-[52px] lg:[&>span]:leading-[82px] md:text-4xl lg:text-5xl xl:text-[54px] font-medium tracking-tight">
+  <h1 data-sanity={siteAttr(content,"heroTitle")} className="text-[28px] [&>span]:leading-[42px] md:[&>span]:leading-[52px] lg:[&>span]:leading-[82px] md:text-4xl lg:text-5xl xl:text-[56px] font-semibold tracking-[-0.02em]">
     {lines.map((line, i) => (
       <span
         key={i}
         className={`block ${
-          i === 1 ? 'bg-gradient-to-r ml-[16px] from-purple-400 to-violet-400 bg-clip-text text-transparent' : ''
+          i === 1 ? 'bg-gradient-to-r ml-[16px] from-purple-600 to-violet-600 dark:from-purple-400 dark:to-violet-400 bg-clip-text text-transparent' : ''
         } animate-fade-right relative`}
         style={{ animationDelay: `${i * 200}ms` }}
       >
@@ -53,7 +53,7 @@ const HeroTitle = ({ content }: { content?: SiteContent | null }) => {
 const HeroSubtitle = ({ content }: { content?: SiteContent | null }) => (
   <p
     style={{ animationDelay: '600ms' }}
-    className="line-1 hidden sm:block text-base md:text-[18px] text-gray-300 overflow-hidden whitespace-nowrap border-r-2 border-purple-500 animate-typewriter"
+    className="line-1 hidden sm:block text-base md:text-[17px] text-gray-600 dark:text-gray-300 overflow-hidden whitespace-nowrap border-r-2 border-purple-500 animate-typewriter"
   >
     <span data-sanity={siteAttr(content,"heroSubtitle")} className="hidden sm:inline">{content?.heroSubtitle || heroData.subtitle.full}</span>
     <span className="sm:hidden">{content?.heroSubtitleMobile || heroData.subtitle.mobile}</span>
@@ -86,7 +86,7 @@ const HeroButtons = ({ content }: { content?: SiteContent | null }) => {
             variant={btn.variant === "outline" ? "outline" : undefined}
             className={
               btn.variant === "outline"
-                ? "group bg-white/10 hover:bg-white/20 border-purple-500/50 hover:border-purple-400 transition-all duration-300 text-white"
+                ? "group bg-white/70 hover:bg-white dark:bg-white/10 dark:hover:bg-white/20 border-purple-500/50 hover:border-purple-400 transition-all duration-300 text-gray-900 dark:text-white"
                 : "group relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
             }
           >
@@ -131,7 +131,7 @@ const HeroStats = ({ content }: { content?: SiteContent | null }) => {
         <div className={`text-[28px] 2xl:text-[28px] font-bold text-${stat.color || "purple"}-400 group-hover:scale-110 transition-transform duration-300`}>
           {stat.number}
         </div>
-        <div className="text-[14px] text-gray-400 group-hover:text-white transition-colors">{stat.label}</div>
+        <div className="text-[14px] text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition-colors">{stat.label}</div>
       </div>
     ))}
   </div>
@@ -140,7 +140,7 @@ const HeroStats = ({ content }: { content?: SiteContent | null }) => {
 
 // Hero Section
 const HeroSection = ({ content }: { content?: SiteContent | null }) => (
-  <section className="relative w-full py-16 md:py-24 lg:py-30 xl:py-32 bg-black text-white overflow-hidden">
+  <section className="relative w-full py-16 md:py-24 lg:py-30 xl:py-32 bg-[#F8F6F1] text-[#0C0C0A] dark:bg-black dark:text-white overflow-hidden">
     <HeroBackground />
     <div className="container mx-auto px-4 md:px-6 z-10">
       <div className="flex flex-col items-center justify-center text-center">

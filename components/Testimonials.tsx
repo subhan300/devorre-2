@@ -43,7 +43,7 @@ export default Testimonials
 
 const TestimonialCard = ({ testimonial, index }: any) => (
   <Card
-    className="animate-fade-up transition-transform duration-300 hover:scale-[1.02] shadow-xl border border-white/10 bg-white/5 backdrop-blur-sm rounded-2xl"
+    className="animate-fade-up transition-transform duration-300 hover:scale-[1.02] shadow-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 backdrop-blur-sm rounded-2xl"
     style={{ animationDelay: `${index * 200}ms` }}
   >
     <CardContent className="p-6 space-y-4">
@@ -57,7 +57,7 @@ const TestimonialCard = ({ testimonial, index }: any) => (
               .toUpperCase()}
           </Avatar>
           <div>
-            <p className="font-semibold text-white">{testimonial.author}</p>
+            <p className="font-semibold text-gray-900 dark:text-white">{testimonial.author}</p>
             <p className="text-sm text-muted-foreground">{testimonial.company}</p>
           </div>
         </div>
@@ -67,7 +67,7 @@ const TestimonialCard = ({ testimonial, index }: any) => (
           ))}
         </div>
       </div>
-      <p className="text-sm text-white/90 italic leading-relaxed">
+      <p className="text-sm text-gray-700 dark:text-white/90 italic leading-relaxed">
         “{testimonial.quote}”
       </p>
     </CardContent>

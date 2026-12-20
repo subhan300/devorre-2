@@ -1,13 +1,13 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist } from "next/font/google";
 import { draftMode } from "next/headers";
 import { VisualEditing } from "next-sanity";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { getSanitySiteContent } from "@/lib/sanity";
 
-const inter = Inter({ subsets: ["latin"] });
+const geist = Geist({ subsets: ["latin"] });
 
 const fallbackMetadata: Metadata = {
   title: "Devvore — Websites, AI Booking & Marketing for Niagara Local Businesses",
@@ -42,11 +42,12 @@ export default async function RootLayout({
   const { isEnabled: isDraftMode } = await draftMode();
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body className={geist.className}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
+          storageKey="devvore-theme"
           disableTransitionOnChange
         >
           {children}

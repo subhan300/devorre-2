@@ -20,7 +20,7 @@ const Footer = ({ content }: { content?: SiteContent | null }) => {
       }))
     : socialLinks;
   return (
-    <footer className="w-full bg-black text-white py-10 border-t border-white/10">
+    <footer className="w-full bg-[#F8F6F1] dark:bg-black text-gray-900 dark:text-white py-10 border-t border-gray-200 dark:border-white/10">
       <div className="container mx-auto px-4 flex flex-col items-center justify-between gap-6 md:flex-row md:gap-0">
         {/* Brand Logo */}
         <div className="flex items-center space-x-2">
@@ -31,9 +31,9 @@ const Footer = ({ content }: { content?: SiteContent | null }) => {
         </div>
 
         {/* Navigation */}
-        <nav className="flex flex-wrap justify-center gap-4 text-sm text-gray-400">
+        <nav className="flex flex-wrap justify-center gap-4 text-sm text-gray-600 dark:text-gray-400">
           {navItems.map((link) => (
-            <Link key={link.href} href={link.href!} className="hover:text-white transition">
+            <Link key={link.href} href={link.href!} className="hover:text-gray-900 dark:hover:text-white transition">
               {link.label}
             </Link>
           ))}
@@ -48,7 +48,7 @@ const Footer = ({ content }: { content?: SiteContent | null }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="text-gray-400 hover:text-purple-400 transition"
+              className="text-gray-500 dark:text-gray-400 hover:text-purple-700 dark:hover:text-purple-400 transition"
             >
               <Icon className="w-5 h-5" />
             </Link>

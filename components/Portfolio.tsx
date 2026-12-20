@@ -58,7 +58,7 @@ const Portfolio = ({ content }: { content?: SiteContent | null }) => {
       <section
         id="portfolio"
         ref={portfolioRef}
-        className="w-full py-12 md:py-24 lg:py-32 bg-white"
+        className="w-full py-12 md:py-24 lg:py-32 bg-white dark:bg-[#0B0B0E]"
       >
         <div
           className={`container px-4 md:px-6 transition-all duration-1000 ${
@@ -78,12 +78,12 @@ const Portfolio = ({ content }: { content?: SiteContent | null }) => {
             {projects.map((project) => (
              <Card
                 key={project.id}
-                className="group w-full sm:w-[48%] bg-gray-200 xl:w-[32%] cursor-pointer overflow-hidden border-0 !border-none bg-transparent shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105"
+                className="group w-full sm:w-[48%] xl:w-[32%] cursor-pointer overflow-hidden border-0 !border-none bg-transparent shadow-lg hover:shadow-xl transition-all duration-500 transform hover:scale-105"
                 onClick={() => setSelectedProject(project)}
               >
 
                 <div className="relative overflow-hidden">
-                   <div className="bg-gray-100  h-[280px]">
+                   <div className="bg-gray-100 dark:bg-white/10 h-[280px]">
                       {typeof project.image === "string" ? (
                         // Sanity-hosted image URL
                         // eslint-disable-next-line @next/next/no-img-element
@@ -107,14 +107,14 @@ const Portfolio = ({ content }: { content?: SiteContent | null }) => {
                     </span>
                   </div>
                 </div>
-                <CardContent className="p-6 min-h-[200px] dark:bg-light">
-                  <Typography variant={"h6"} className="font-bold mb-2 dark:text-black group-hover:text-black transition-colors">
+                <CardContent className="p-6 min-h-[200px] bg-white dark:bg-white/5">
+                  <Typography variant={"h6"} className="font-bold mb-2 text-gray-900 dark:text-white transition-colors">
                     {project.title}
                   </Typography>
                   <p className="text-muted-foreground text-sm line-clamp-2 mb-4">{project.description}</p>
                   <div className="flex flex-wrap gap-1">
                     {project.technologies.slice(0, 3).map((tech, i) => (
-                      <span key={i} className="px-2 py-1 bg-gray-400 text-xs rounded-full text-foreground">
+                      <span key={i} className="px-2 py-1 bg-gray-200 dark:bg-white/10 text-xs rounded-full text-gray-700 dark:text-gray-300">
                         {tech}
                       </span>
                     ))}

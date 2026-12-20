@@ -17,7 +17,7 @@ function renderChildren(block: PortableTextBlock) {
         <a
           key={i}
           href={linkDef.href}
-          className="text-purple-400 underline hover:text-purple-300"
+          className="text-purple-700 dark:text-purple-400 underline hover:text-purple-300"
           target={linkDef.href.startsWith("http") ? "_blank" : undefined}
           rel={linkDef.href.startsWith("http") ? "noopener noreferrer" : undefined}
         >
@@ -90,14 +90,14 @@ export default function PortableText({
     switch (block.style) {
       case "h2":
         out.push(
-          <h2 key={i} className="mt-10 mb-4 text-2xl md:text-3xl font-bold text-white">
+          <h2 key={i} className="mt-10 mb-4 text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
             {children}
           </h2>
         )
         break
       case "h3":
         out.push(
-          <h3 key={i} className="mt-8 mb-3 text-xl md:text-2xl font-semibold text-white">
+          <h3 key={i} className="mt-8 mb-3 text-xl md:text-2xl font-semibold text-gray-900 dark:text-white">
             {children}
           </h3>
         )
@@ -106,7 +106,7 @@ export default function PortableText({
         out.push(
           <blockquote
             key={i}
-            className="my-6 border-l-4 border-purple-500 pl-4 italic text-gray-300"
+            className="my-6 border-l-4 border-purple-500 pl-4 italic text-gray-700 dark:text-gray-300"
           >
             {children}
           </blockquote>
@@ -114,7 +114,7 @@ export default function PortableText({
         break
       default:
         out.push(
-          <p key={i} className="my-4 leading-relaxed text-gray-300">
+          <p key={i} className="my-4 leading-relaxed text-gray-700 dark:text-gray-300">
             {children}
           </p>
         )

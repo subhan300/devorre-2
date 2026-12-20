@@ -6,6 +6,7 @@ import { Globe, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { brandInfo,navLinks,ctaButtons } from "@/website-data/headerData";
 import Logo from "./Logo";
+import { ThemeToggle } from "./theme-toggle";
 import type { SiteContent } from "@/lib/sanity";
 
 const Header = ({ content }: { content?: SiteContent | null }) => {
@@ -60,7 +61,7 @@ const Header = ({ content }: { content?: SiteContent | null }) => {
         isVisible ? "top-[22px] md:top-[32px]" : "-top-32"
       } left-1/2 transform -translate-x-1/2 z-50 w-[95%] md:w-[80%] max-w-6xl`}
     >
-      <div className="bg-black/80 backdrop-blur-md border border-purple-500/30 rounded-xl md:rounded-2xl shadow-lg px-3 md:px-6 py-2 md:py-[20px]">
+      <div className="bg-white/85 dark:bg-black/80 backdrop-blur-md border border-gray-200 dark:border-purple-500/30 rounded-xl md:rounded-2xl shadow-lg px-3 md:px-6 py-2 md:py-[20px]">
         <div className="flex items-center justify-between">
           {/* Logo */}
           {/* <div className="flex items-center gap-2">
@@ -79,7 +80,7 @@ const Header = ({ content }: { content?: SiteContent | null }) => {
               <Link
                 key={item.href}
                 href={item.href!}
-                className="text-[16px] font-medium text-gray-300 hover:text-purple-400 transition-colors relative group"
+                className="text-[15px] font-medium text-gray-700 dark:text-gray-300 hover:text-purple-700 dark:hover:text-purple-400 transition-colors relative group"
               >
                 {item.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-400 transition-all group-hover:w-full"></span>
@@ -89,6 +90,7 @@ const Header = ({ content }: { content?: SiteContent | null }) => {
 
           {/* Buttons */}
           <div className="flex items-center gap-2 md:gap-3">
+            <ThemeToggle />
          <a  href={content?.headerCtaLink || ctaButtons.contact.link} target="_blank" rel="noopener noreferrer">
             <Button  className="hidden sm:flex rounded-lg text-white md:rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 transition-all hover:scale-105 shadow-lg text-xs md:text-sm px-3 md:px-4 py-1 md:py-2 h-8 md:h-9">
               {content?.headerCtaLabel || ctaButtons.contact.label}
@@ -96,7 +98,7 @@ const Header = ({ content }: { content?: SiteContent | null }) => {
          </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-gray-300 hover:text-purple-400 transition-colors"
+              className="lg:hidden p-2 text-gray-700 dark:text-gray-300 hover:text-purple-700 dark:hover:text-purple-400 transition-colors"
               aria-label="Toggle mobile menu"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -113,7 +115,7 @@ const Header = ({ content }: { content?: SiteContent | null }) => {
                   key={item.href}
                   href={item.href!}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-sm font-medium text-gray-300 hover:text-purple-400 transition-colors py-2 px-2 rounded-lg hover:bg-purple-500/10"
+                  className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-purple-700 dark:hover:text-purple-400 transition-colors py-2 px-2 rounded-lg hover:bg-purple-500/10"
                 >
                   {item.label}
                 </Link>
@@ -122,7 +124,7 @@ const Header = ({ content }: { content?: SiteContent | null }) => {
                 <Link
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex h-9 items-center justify-center rounded-xl border border-purple-500/50 bg-black/50 px-4 py-2 text-sm font-medium shadow-sm transition-all hover:bg-purple-500/10 hover:text-purple-400 text-gray-300"
+                  className="inline-flex h-9 items-center justify-center rounded-xl border border-purple-500/50 bg-white/60 dark:bg-black/50 px-4 py-2 text-sm font-medium shadow-sm transition-all hover:bg-purple-500/10 hover:text-purple-700 dark:hover:text-purple-400 text-gray-700 dark:text-gray-300"
                 >
                   {content?.mobileContactLabel || "Contact"}
                 </Link>

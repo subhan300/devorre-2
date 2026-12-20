@@ -10,7 +10,7 @@ const Marketing = async ({ content }: { content?: SiteContent | null }) => {
   const sanityPosts = await getSanityMarketingPosts()
   const posts = sanityPosts ?? marketingData.posts
   return (
-    <section id="marketing" className="w-full py-12 md:py-24 bg-slate-50">
+    <section id="marketing" className="w-full py-12 md:py-24 bg-[#F2F0E9] dark:bg-[#101014]">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <PageHeaderTitle titleAttr={siteAttr(content,"marketingTitle")} descriptionAttr={siteAttr(content,"marketingDescription")} badgeAttr={siteAttr(content,"marketingBadge")}
@@ -24,7 +24,7 @@ const Marketing = async ({ content }: { content?: SiteContent | null }) => {
           {posts.map((post, i) => (
             <article
               key={i}
-              className="rounded-2xl bg-white border border-slate-100 shadow-xl overflow-hidden flex flex-col"
+              className="rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-xl overflow-hidden flex flex-col"
             >
               {post.type === "video" && "videoUrl" in post && post.videoUrl ? (
                 <video
@@ -47,14 +47,14 @@ const Marketing = async ({ content }: { content?: SiteContent | null }) => {
               )}
               <div className="p-6">
                 <p className="text-xs text-gray-400">{post.date}</p>
-                <h3 data-sanity={sanityAttr((post as any)._id,"marketingItem","title")} className="mt-1 text-lg font-semibold text-black">{post.title}</h3>
-                <p data-sanity={sanityAttr((post as any)._id,"marketingItem","caption")} className="mt-2 text-sm text-gray-500">{post.description}</p>
+                <h3 data-sanity={sanityAttr((post as any)._id,"marketingItem","title")} className="mt-1 text-lg font-semibold text-gray-900 dark:text-white">{post.title}</h3>
+                <p data-sanity={sanityAttr((post as any)._id,"marketingItem","caption")} className="mt-2 text-sm text-gray-600 dark:text-gray-400">{post.description}</p>
               </div>
             </article>
           ))}
         </div>
 
-        <p className="text-center text-sm text-gray-500">
+        <p className="text-center text-sm text-gray-600 dark:text-gray-400">
           {content?.marketingFooterPrefix || "Want this for your business? DM"}{" "}
           <strong>{content?.marketingFooterStrong || '\u0022START\u0022'}</strong>{" "}
           {content?.marketingFooterSuffix ||
