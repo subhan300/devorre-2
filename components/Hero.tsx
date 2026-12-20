@@ -5,6 +5,7 @@ import '../app/styles/heroStyles.css';
 import { heroData } from '@/website-data/websiteData';
 import Link from 'next/link';
 import type { SiteContent } from '@/lib/sanity';
+import { siteAttr } from '@/lib/sanity-attr';
 import { isExternal } from 'util/types';
 
 // Background component
@@ -23,7 +24,7 @@ const HeroTitle = ({ content }: { content?: SiteContent | null }) => {
     ? content.heroTitle.split("\n").filter(Boolean)
     : heroData.titleLines;
   return (
-  <h1 className="text-[28px] [&>span]:leading-[42px] md:[&>span]:leading-[52px] lg:[&>span]:leading-[82px] md:text-4xl lg:text-5xl xl:text-[54px] font-medium tracking-tight">
+  <h1 data-sanity={siteAttr(content,"heroTitle")} className="text-[28px] [&>span]:leading-[42px] md:[&>span]:leading-[52px] lg:[&>span]:leading-[82px] md:text-4xl lg:text-5xl xl:text-[54px] font-medium tracking-tight">
     {lines.map((line, i) => (
       <span
         key={i}
@@ -54,7 +55,7 @@ const HeroSubtitle = ({ content }: { content?: SiteContent | null }) => (
     style={{ animationDelay: '600ms' }}
     className="line-1 hidden sm:block text-base md:text-[18px] text-gray-300 overflow-hidden whitespace-nowrap border-r-2 border-purple-500 animate-typewriter"
   >
-    <span className="hidden sm:inline">{content?.heroSubtitle || heroData.subtitle.full}</span>
+    <span data-sanity={siteAttr(content,"heroSubtitle")} className="hidden sm:inline">{content?.heroSubtitle || heroData.subtitle.full}</span>
     <span className="sm:hidden">{content?.heroSubtitleMobile || heroData.subtitle.mobile}</span>
   </p>
 );

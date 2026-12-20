@@ -1,3 +1,4 @@
+import { sanityAttr } from "@/lib/sanity-attr"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -70,7 +71,7 @@ export default async function BlogPostPage({
           >
             ← All blog posts
           </Link>
-          <h1 className="mt-6 text-4xl md:text-5xl font-bold leading-tight text-gray-900">
+          <h1 data-sanity={sanityAttr(post._id,"blogPost","title")} className="mt-6 text-4xl md:text-5xl font-bold leading-tight text-gray-900">
             {post.title}
           </h1>
           <p className="mt-4 text-gray-500">

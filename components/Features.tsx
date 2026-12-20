@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import useIntersectionObserver from "@/hooks/useIntersectionObserver"
 import { Badge } from "./ui/badge"
 import { Typography } from "./ui/Typography"
+import { siteAttr } from "@/lib/sanity-attr"
 import PageHeaderTitle from "./PageHeaderTtitle"
 import { tabWebsite,tabAi,tabSaas,tabLabels } from "@/website-data/featureData"
 import type { SiteContent } from "@/lib/sanity"
@@ -38,7 +39,7 @@ const Features = ({ content }: { content?: SiteContent | null }) => {
         className={`container px-4 md:px-6 transition-all duration-1000 ${featuresInView ? "animate-fade-up opacity-100" : "opacity-0 translate-y-10"}`}
       >
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <PageHeaderTitle
+          <PageHeaderTitle titleAttr={siteAttr(content,"featuresTitle")} descriptionAttr={siteAttr(content,"featuresDescription")} badgeAttr={siteAttr(content,"featuresBadge")}
             classTitle="dark:text-foreground"
             badge={content?.featuresBadge || "Features"}
             title={content?.featuresTitle || "Why Choose Devvore?"}

@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import useIntersectionObserver from "@/hooks/useIntersectionObserver"
+import { siteAttr } from "@/lib/sanity-attr"
 import PageHeaderTitle from "./PageHeaderTtitle"
 import { servicesData } from "@/website-data/serviceData"
 import Link from "next/link"
@@ -31,7 +32,7 @@ const Services = ({ content }: { content?: SiteContent | null }) => {
       >
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-[42px]">
-            <PageHeaderTitle
+            <PageHeaderTitle titleAttr={siteAttr(content,"servicesTitle")} descriptionAttr={siteAttr(content,"servicesDescription")} badgeAttr={siteAttr(content,"servicesBadge")}
               badge={content?.servicesBadge || servicesData.header.badge}
               title={content?.servicesTitle || servicesData.header.title}
               description={content?.servicesDescription || servicesData.header.description}

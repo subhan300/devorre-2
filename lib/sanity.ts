@@ -8,6 +8,7 @@
 // visible in preview only. Normal visitors always get published content.
 
 import { draftMode } from "next/headers"
+import { createClient } from "next-sanity"
 
 export const sanityProjectId =
   process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "e2xw6p0f"
@@ -17,6 +18,8 @@ export const sanityDataset =
 export const isSanityConfigured = Boolean(sanityProjectId)
 
 export type MarketingPost = {
+  _id?: string
+  _type?: string
   type: "video" | "tip"
   title: string
   description: string
@@ -29,35 +32,27 @@ async function sanityQuery<T>(query: string): Promise<T | null> {
   if (!isSanityConfigured) return null
   try {
     let isDraft = false
-    try {
-      isDraft = (await draftMode()).isEnabled
-    } catch {
-      isDraft = false
-    }
+    try { isDraft = (await draftMode()).isEnabled } catch { isDraft = false }
     const readToken = process.env.SANITY_API_READ_TOKEN
-    const base = `https://${sanityProjectId}.api.sanity.io/v2024-01-01/data/query/${sanityDataset}`
-    if (isDraft && readToken) {
-      const url = `${base}?perspective=drafts&query=${encodeURIComponent(query)}`
-      const res = await fetch(url, {
-        headers: { Authorization: `Bearer ${readToken}` },
-        cache: "no-store",
-      })
-      if (!res.ok) return null
-      const json = await res.json()
-      return (json.result ?? null) as T | null
-    }
-    const url = `${base}?query=${encodeURIComponent(query)}`
-    const res = await fetch(url, { next: { revalidate: 60 } })
-    if (!res.ok) return null
-    const json = await res.json()
-    return (json.result ?? null) as T | null
-  } catch {
-    return null
-  }
+    // Stega encoding (draft mode only) embeds invisible field mapping in
+    // strings so Presentation click-to-edit overlays work. Public visitors
+    // get clean published content, no stega in SEO/copy.
+    const client = createClient({
+      projectId: sanityProjectId, dataset: sanityDataset,
+      apiVersion: "2024-01-01", useCdn: !isDraft,
+      perspective: isDraft && readToken ? "drafts" : "published",
+      token: isDraft ? readToken : undefined,
+      stega: { enabled: isDraft, studioUrl: "/studio" },
+    })
+    const result = await client.fetch<T>(query, {}, isDraft
+      ? { cache: "no-store" } : { next: { revalidate: 60 } })
+    return result ?? null
+  } catch { return null }
 }
 
 export async function getSanityMarketingPosts(): Promise<MarketingPost[] | null> {
   const query = `*[_type == "marketingItem"] | order(order asc, _createdAt desc) {
+    _id, _type,
     "type": coalesce(type, "tip"),
     title,
     "description": coalesce(caption, ""),
@@ -73,6 +68,8 @@ export async function getSanityMarketingPosts(): Promise<MarketingPost[] | null>
 
 export type LinkItem = { label?: string; href?: string }
 export type SiteContent = {
+  _id?: string
+  _type?: string
   seoTitle?: string
   seoDescription?: string
   brandName?: string
@@ -137,7 +134,7 @@ export type SiteContent = {
 
 export async function getSanitySiteContent(): Promise<SiteContent | null> {
   const query = `*[_type == "siteContent"][0]{
-    seoTitle, seoDescription, brandName, navLinks,
+    _id, _type, seoTitle, seoDescription, brandName, navLinks,
     headerCtaLabel, headerCtaLink, mobileContactLabel, mobileCtaLabel,
     heroBadge, heroTitle, heroSubtitle, heroSubtitleMobile, heroButtons, heroStats,
     servicesBadge, servicesTitle, servicesDescription, services,
@@ -175,6 +172,8 @@ export type PortableTextBlock = {
 }
 
 export type BlogPost = {
+  _id?: string
+  _type?: string
   title: string
   slug: string
   excerpt?: string
@@ -189,7 +188,7 @@ export type BlogPost = {
 }
 
 const blogFields = `
-  title,
+  _id, _type, title,
   "slug": slug.current,
   excerpt,
   "coverImageUrl": coverImage.asset->url,

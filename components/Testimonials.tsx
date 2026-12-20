@@ -2,6 +2,7 @@
 import { Card, CardContent } from "@/components/ui/card"
 import useIntersectionObserver from "@/hooks/useIntersectionObserver"
 import { Avatar } from "./ui/avatar"
+import { siteAttr } from "@/lib/sanity-attr"
 import PageHeaderTitle from "./PageHeaderTtitle"
 import { testimonialsData,testimonialsHeader } from "@/website-data/testimonalData"
 import type { SiteContent } from "@/lib/sanity"
@@ -18,7 +19,7 @@ const Testimonials = ({ content }: { content?: SiteContent | null }) => {
         className={`container px-4 md:px-6 transition-all duration-1000 ${testimonialsInView ? "animate-fade-up opacity-100" : "opacity-0 translate-y-10"}`}
       >
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <PageHeaderTitle
+          <PageHeaderTitle titleAttr={siteAttr(content,"testimonialsTitle")} descriptionAttr={siteAttr(content,"testimonialsDescription")} badgeAttr={siteAttr(content,"testimonialsBadge")}
             classTitle="dark:text-foreground"
             classDescription="text-muted-foreground"
             badge={content?.testimonialsBadge || testimonialsHeader.badge}

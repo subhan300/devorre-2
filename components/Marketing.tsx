@@ -1,5 +1,6 @@
 import { marketingData } from "@/website-data/marketingData"
 import { getSanityMarketingPosts } from "@/lib/sanity"
+import { siteAttr, sanityAttr } from "@/lib/sanity-attr"
 import PageHeaderTitle from "./PageHeaderTtitle"
 import type { SiteContent } from "@/lib/sanity"
 
@@ -12,7 +13,7 @@ const Marketing = async ({ content }: { content?: SiteContent | null }) => {
     <section id="marketing" className="w-full py-12 md:py-24 bg-slate-50">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <PageHeaderTitle
+          <PageHeaderTitle titleAttr={siteAttr(content,"marketingTitle")} descriptionAttr={siteAttr(content,"marketingDescription")} badgeAttr={siteAttr(content,"marketingBadge")}
             badge={content?.marketingBadge || marketingData.badge}
             title={content?.marketingTitle || marketingData.title}
             description={content?.marketingDescription || marketingData.description}
@@ -46,8 +47,8 @@ const Marketing = async ({ content }: { content?: SiteContent | null }) => {
               )}
               <div className="p-6">
                 <p className="text-xs text-gray-400">{post.date}</p>
-                <h3 className="mt-1 text-lg font-semibold text-black">{post.title}</h3>
-                <p className="mt-2 text-sm text-gray-500">{post.description}</p>
+                <h3 data-sanity={sanityAttr((post as any)._id,"marketingItem","title")} className="mt-1 text-lg font-semibold text-black">{post.title}</h3>
+                <p data-sanity={sanityAttr((post as any)._id,"marketingItem","caption")} className="mt-2 text-sm text-gray-500">{post.description}</p>
               </div>
             </article>
           ))}

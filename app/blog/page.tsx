@@ -1,3 +1,4 @@
+import { sanityAttr } from "@/lib/sanity-attr"
 import type { Metadata } from "next"
 import Link from "next/link"
 import Header from "@/components/Header"
@@ -63,7 +64,7 @@ export default async function BlogPage() {
                     {formatDate(post.publishedAt)}
                     {post.category ? ` · ${post.category}` : ""}
                   </p>
-                  <h2 className="mt-2 text-xl font-bold text-gray-900">
+                  <h2 data-sanity={sanityAttr(post._id,"blogPost","title")} className="mt-2 text-xl font-bold text-gray-900">
                     <Link
                       href={`/blog/${post.slug}`}
                       className="hover:text-purple-700"

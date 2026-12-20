@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import useIntersectionObserver from "@/hooks/useIntersectionObserver"
 import PortfolioModal from "./PortfolioModal"
 import { Typography } from "./ui/Typography"
+import { siteAttr } from "@/lib/sanity-attr"
 import PageHeaderTitle from "./PageHeaderTtitle"
 import { portfolioHeader,portfolioProjects } from "@/website-data/portfolioData"
 import { ApexcareproDashboard } from "@/app/assets"
@@ -65,7 +66,7 @@ const Portfolio = ({ content }: { content?: SiteContent | null }) => {
           }`}
         >
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
-            <PageHeaderTitle
+            <PageHeaderTitle titleAttr={siteAttr(content,"portfolioTitle")} descriptionAttr={siteAttr(content,"portfolioDescription")} badgeAttr={siteAttr(content,"portfolioBadge")}
               badge={content?.portfolioBadge || portfolioHeader.badge}
               title={content?.portfolioTitle || portfolioHeader.title}
               description={

@@ -21,6 +21,25 @@ export default defineConfig({
         origin: "https://devvore.com",
         previewMode: { enable: "/api/draft", disable: "/api/draft/disable" },
       },
+      resolve: {
+        mainDocuments: [
+          { route: "/", filter: `_type == "siteContent"` },
+          { route: "/blog", filter: `_type == "blogPost"` },
+          {
+            route: "/blog/:slug",
+            filter: `_type == "blogPost" && slug.current == $slug`,
+            params: ({ params }: any) => ({ slug: params.slug }),
+          },
+        ],
+        locations: {
+          siteContent: { select: { title: "heroTitle" }, resolve: () => ({ locations: [{ title: "Homepage", href: "/" }] }) },
+          marketingItem: { select: { title: "title" }, resolve: (doc: any) => ({ locations: [{ title: doc?.title || "Marketing", href: "/#marketing" }] }) },
+          blogPost: {
+            select: { title: "title", slug: "slug.current" },
+            resolve: (doc: any) => ({ locations: doc?.slug ? [{ title: doc.title || "Blog post", href: `/blog/${doc.slug}` }, { title: "Blog", href: "/blog" }] : [{ title: "Blog", href: "/blog" }] }),
+          },
+        },
+      },
     }),
   ],
   schema: { types: schemaTypes },

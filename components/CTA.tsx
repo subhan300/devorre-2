@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Typography } from "./ui/Typography"
 import { ctaData } from "@/website-data/ctaData"
 import type { SiteContent } from "@/lib/sanity"
+import { siteAttr } from "@/lib/sanity-attr"
 
 const CTA = ({ content }: { content?: SiteContent | null }) => {
   return (
@@ -11,10 +12,10 @@ const CTA = ({ content }: { content?: SiteContent | null }) => {
     >
       <div className="container mx-auto max-w-[700px] text-center space-y-8">
         <div>
-          <Typography variant="h1" className="animate-fade-up text-center">
+          <Typography data-sanity={siteAttr(content,"ctaTitle")} variant="h1" className="animate-fade-up text-center">
             {content?.ctaTitle || ctaData.title}
           </Typography>
-          <p className="text-white/80 text-base md:text-lg font-light animate-fade-up">
+          <p data-sanity={siteAttr(content,"ctaDescription")} className="text-white/80 text-base md:text-lg font-light animate-fade-up">
             {content?.ctaDescription || ctaData.description}
           </p>
         </div>
